@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import select
 import shutil
 import signal
 import subprocess
@@ -250,6 +251,23 @@ def apply_archive(archive, base=BASE, probe=smoke):
     return manifest
 
 
+def receive_stream(fd, archive, stall=60):
+    size = 0
+    reported = time.monotonic()
+    while select.select([fd], [], [], stall)[0]:
+        chunk = os.read(fd, 65536)
+        if not chunk:
+            return
+        size += len(chunk)
+        if size > MAX_ARCHIVE:
+            raise ValueError('Compressed archive exceeds size limit')
+        archive.write(chunk)
+        if time.monotonic() - reported >= 10:
+            print(f'Receiver: {size} bytes received', file=sys.stderr, flush=True)
+            reported = time.monotonic()
+    raise TimeoutError(f'Receiver stalled at {size} bytes')
+
+
 def main():
     command = os.environ.get('SSH_ORIGINAL_COMMAND')
     if command not in ('inventory', 'deploy'):
@@ -263,12 +281,7 @@ def main():
             return
         fcntl.flock(lock, fcntl.LOCK_EX)
         with tempfile.TemporaryFile(dir=BASE) as archive:
-            size = 0
-            while chunk := sys.stdin.buffer.read(65536):
-                size += len(chunk)
-                if size > MAX_ARCHIVE:
-                    raise ValueError('Compressed archive exceeds size limit')
-                archive.write(chunk)
+            receive_stream(sys.stdin.fileno(), archive)
             archive.seek(0)
             manifest = apply_archive(archive)
         print(json.dumps({'status': 'deployed', 'revision': manifest['revision'],

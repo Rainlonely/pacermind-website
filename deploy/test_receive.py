@@ -55,6 +55,17 @@ class ReceiverTests(unittest.TestCase):
     def tearDown(self):
         self.temporary.cleanup()
 
+    def test_receiver_idle_timeout_and_eof(self):
+        read_fd, write_fd = os.pipe()
+        with os.fdopen(read_fd, 'rb') as reader:
+            with os.fdopen(write_fd, 'wb', buffering=0) as writer:
+                writer.write(b'transferred')
+                output = io.BytesIO()
+                with self.assertRaisesRegex(TimeoutError, '11 bytes'):
+                    receive.receive_stream(reader.fileno(), output, stall=0.05)
+                self.assertEqual(output.getvalue(), b'transferred')
+            receive.receive_stream(reader.fileno(), output, stall=0.05)
+
     def test_only_public_files_are_allowed(self):
         for name in ('index.html', 'assets/styles/atlas.css', 'assets/fonts/OFL.txt',
                      'assets/images/easy 1.png', 'scripts/notes.mjs'):

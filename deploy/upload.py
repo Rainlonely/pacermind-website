@@ -39,8 +39,8 @@ def upload(archive, command, stall=60, report=10, total_timeout=300):
                 sent += count
                 last_progress = time.monotonic()
         process.stdin.close()
-        print(f'Upload: {sent}/{size} bytes (100%); waiting for receiver validation', flush=True)
-        code = process.wait(timeout=stall)
+        print(f'Queued {sent} bytes to SSH; waiting for remote transfer and validation', flush=True)
+        code = process.wait(timeout=max(0, total_timeout - (time.monotonic() - started)))
         if code:
             raise RuntimeError(f'SSH exited with status {code}')
     finally:

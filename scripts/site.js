@@ -557,8 +557,15 @@
   skip.addEventListener("click", () => {
     finishIntro();
   });
+  let stageVisible = false;
+  function autoplayIntro() {
+    if (stageVisible && generation === 0 && !document.hidden && !reduceMotion.matches) {
+      playIntro();
+    }
+  }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) finishIntro();
+    else autoplayIntro();
   });
   reduceMotion.addEventListener("change", () => {
     if (reduceMotion.matches) finishIntro();
@@ -567,11 +574,16 @@
   if ("IntersectionObserver" in window) {
     const visibility = new IntersectionObserver(
       (entries) => {
-        if (entries[0].intersectionRatio === 0) finishIntro();
+        stageVisible = entries[entries.length - 1].isIntersecting;
+        if (stageVisible) autoplayIntro();
+        else finishIntro();
       },
       { threshold: 0 },
     );
     visibility.observe(stage);
+  } else {
+    stageVisible = true;
+    autoplayIntro();
   }
   darkMode.addEventListener("change", () => {
     finishIntro();

@@ -2,22 +2,6 @@
 (() => {
   "use strict";
   const page = document.body.dataset.page;
-  const store = {
-    get(key) {
-      try {
-        return localStorage.getItem(key);
-      } catch {
-        return null;
-      }
-    },
-    set(key, value) {
-      try {
-        localStorage.setItem(key, value);
-      } catch {
-        /* Private browsing still works. */
-      }
-    },
-  };
   const zh = {
     "screens.title": "把城市，跑成自己的样子。",
     "screens.body": "从 Today、Plan、Journey 到 Me，串起训练状态、计划结构、跑步路线与回忆，也看见个人指标和比赛成绩。横向滑动浏览，点击图片放大；截图为中文界面。",
@@ -156,8 +140,8 @@
       button.setAttribute("aria-pressed", String(active));
     });
     attributeSources.forEach(([el,attr,value])=>el.setAttribute(attr,localized(value)));
-    const pageName = {home: 'PacerMind 3.0', planner: 'Plan editor', notes: 'Notes', privacy: 'Privacy Policy', support: 'Support'}[page];
-    if(pageName) document.title = page === "home" ? "PacerMind 3.0" : `${localized(pageName)} · PacerMind`;
+    const pageName = {home: 'PacerMind — A field journal for runners', planner: 'Plan editor', notes: 'Notes', privacy: 'Privacy Policy', support: 'Support'}[page];
+    if(pageName) document.title = page === "home" ? localized(pageName) : `${localized(pageName)} · PacerMind`;
     window.PM_I18N.refresh();
     toggle?.setAttribute(
       "aria-label",
@@ -468,16 +452,8 @@
     skip.hidden = true;
     status.textContent = "";
   }
-  async function playIntro(manual = false) {
+  async function playIntro() {
     if (introActive) return;
-    if (reduceMotion.matches && !manual) {
-      statusText(
-        status,
-        "Motion is reduced on your device. Enjoy the city view.",
-        "已遵循设备的减少动态效果设置，直接展示城市。",
-      );
-      return;
-    }
     const run = ++generation;
     introActive = true;
     replay.hidden = true;
@@ -501,7 +477,6 @@
       stage.classList.add("is-playing");
       await window.PMGlobeIntro.play(stage, darkMode.matches, () => run === generation);
       if (run !== generation) return;
-      store.set("pacermind-intro-seen-v1", "1");
       introActive = false;
       stage.classList.remove("is-playing");
       replay.hidden = false; skip.hidden = true; status.textContent = "";
@@ -536,7 +511,6 @@
       });
       document.querySelector("#hero-map").classList.add("is-ready");
       stage.classList.add("is-playing");
-      store.set("pacermind-intro-seen-v1", "1");
       // Same geographic sequence as iOS HomeMapIntroPlayback; all controls stay usable.
       const stages = [
         { zoom: 0.1, duration: 2500, pitch: 0 },
@@ -559,12 +533,8 @@
       }
       if (run !== generation) return;
       status.textContent = "";
-      stage.classList.remove("is-playing");
-      // Keep the landed map stable, with no repeated route/camera loop.
-      introActive = false;
-      replay.hidden = false;
-      skip.hidden = true;
-      // Leave the final camera in place; no jump back to a differently cropped poster.
+      // Return to the individual run printed on the journal cover.
+      finishIntro();
     } catch (error) {
       console.warn(
         "PacerMind intro:",
@@ -583,9 +553,8 @@
       );
     }
   }
-  replay.addEventListener("click", () => playIntro(true));
+  replay.addEventListener("click", playIntro);
   skip.addEventListener("click", () => {
-    store.set("pacermind-intro-seen-v1", "1");
     finishIntro();
   });
   document.addEventListener("visibilitychange", () => {
@@ -603,13 +572,6 @@
       { threshold: 0 },
     );
     visibility.observe(stage);
-  }
-  if (
-    !store.get("pacermind-intro-seen-v1") &&
-    !reduceMotion.matches &&
-    !navigator.connection?.saveData
-  ) {
-    near(stage, () => playIntro(), "0px");
   }
   darkMode.addEventListener("change", () => {
     finishIntro();

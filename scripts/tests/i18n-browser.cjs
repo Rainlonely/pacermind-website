@@ -23,8 +23,10 @@ const base=process.env.PACERMIND_PREVIEW_URL || 'http://127.0.0.1:4173/';
    const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
    assert.equal(overflow,false,`${page}/${language} horizontal overflow`);
    if(page==='index.html'){
-    const title=await p.locator('[data-i18n="hero.title"]').innerText();
-    if(language!=='en')assert.ok(!title.includes('Every route'),language+' untranslated hero');
+    const catalog=JSON.parse(fs.readFileSync(`assets/locales/${language}.json`,'utf8'));
+    const heroSource='A field journal<br><em>for runners.</em>';
+    assert.equal(await p.locator('[data-i18n="hero.title"]').innerHTML(),catalog[heroSource]);
+    assert.equal(await p.title(),catalog['PacerMind — A field journal for runners']);
     const manifest=JSON.parse(fs.readFileSync('assets/data/preview-localizations.json','utf8'));
     const expected=manifest.languages[language]?.[0]?.small || 'assets/images/iphone-20261009/01-city-map-450.webp';
     await p.waitForFunction(path=>document.querySelector('.iphone-preview-strip img').src.endsWith(path),expected);

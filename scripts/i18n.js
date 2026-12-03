@@ -6,13 +6,19 @@
   const normalize = value => String(value || '').trim().replace(/<br\s*\/?>/gi,'<br>').replace(/\s+/g,' ');
   const storage = {get(key){try{return localStorage.getItem(key)}catch{return null}},set(key,value){try{localStorage.setItem(key,value)}catch{}},remove(key){try{localStorage.removeItem(key)}catch{}}};
   function language(value) {
-    const v=String(value || '').toLowerCase();
-    if (/^zh(?:-|$)/.test(v)) return /hant|tw|hk|mo/.test(v)?'zh-Hant':'zh-Hans';
-    return Object.keys(languages).find(k=>k===v.split('-')[0]) || null;
+    try {
+      const locale = new Intl.Locale(value);
+      if (locale.language === 'zh') {
+        if (locale.script) return locale.script === 'Hant' ? 'zh-Hant' : 'zh-Hans';
+        return ['TW', 'HK', 'MO'].includes(locale.region) ? 'zh-Hant' : 'zh-Hans';
+      }
+      return Object.hasOwn(languages, locale.language) ? locale.language : null;
+    } catch { return null; }
   }
-  const browserLanguage = () => (navigator.languages || [navigator.language]).map(language).find(Boolean) || 'en';
+  const browserLocales = () => [...(navigator.languages || []), navigator.language];
+  const browserLanguage = () => browserLocales().map(language).find(Boolean) || 'en';
   const browserRegion = () => {
-    for(const l of navigator.languages || [navigator.language]) {
+    for(const l of browserLocales()) {
       try {const r = new Intl.Locale(l).region;if(regions[r]) return r;} catch{}
     }
     return 'INT';
@@ -43,6 +49,9 @@
   function refresh(){
     document.documentElement.lang=lang;
     for(const control of document.querySelectorAll('[data-locale-language],[data-locale-header]')){control.value=lang;control.setAttribute('aria-label',text('Language'))}
+    for (const label of document.querySelectorAll('[data-language-name]')) {
+      label.textContent = languages[lang];
+    }
     for(const select of document.querySelectorAll('[data-locale-region]')) {
       select.value=region;
       for(const option of select.options)option.textContent=text(regions[option.value][0]);
@@ -67,7 +76,7 @@
       if(!response.ok) return;
       const data=await response.json();
       if(manual || generation!==id || !regions[data.country]) return;
-      await select(regions[data.country][1],data.country,false);
+      await select(lang,data.country,false);
     }catch{}finally{clearTimeout(timer)}
   }
   function mount(){
@@ -75,7 +84,9 @@
       const control=document.createElement('select');control.dataset.localeHeader='';control.setAttribute('aria-label','Language');
       for(const [code,name] of Object.entries(languages))control.add(new Option(name,code));
       control.addEventListener('change',async e=>{if(!await select(e.target.value))refresh()});
-      host.replaceChildren(control);
+      host.innerHTML = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        <span aria-hidden="true" data-language-name></span>`;
+      host.append(control);
     }
     const footer=document.querySelector('footer');
     if(footer){

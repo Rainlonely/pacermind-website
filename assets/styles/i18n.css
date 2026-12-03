@@ -11,6 +11,52 @@ html:lang(ja),html:lang(ko),html:lang(zh){line-break:auto;word-break:normal}
 html:lang(ja) .hero-copy h1,html:lang(ko) .hero-copy h1{font-family:var(--font-sans);font-size:clamp(44px,5.6vw,78px);line-height:1.2;letter-spacing:-.035em}
 @media(max-width:600px){html:lang(de) .hero-copy h1,html:lang(fr) .hero-copy h1,html:lang(pt) .hero-copy h1{font-size:clamp(48px,13vw,66px);hyphens:none;overflow-wrap:normal}}
 
-[data-locale-header]{max-width:116px;min-height:44px;font:inherit;font-size:13px;border:0;background:transparent;color:inherit;padding:8px;cursor:pointer}
-[data-locale-header] option{background:var(--color-surface);color:var(--color-ink)}
-@media(max-width:600px){[data-language-switch]{padding:0}.nav-right{gap:8px}[data-locale-header]{max-width:102px}.brand-logo{max-width:150px}}
+/* The native select covers the whole control, including the icon and label. */
+.language-switch[data-language-switch] {
+  position: relative;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.language-switch[data-language-switch]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin: -3px 2px 0 1px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+[data-language-switch]:hover, [data-language-switch]:focus-within {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+[data-language-switch]:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+[data-locale-header] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+@media(max-width:600px) {
+  .nav-right { gap: 8px }
+  .brand-logo { max-width: 150px }
+  .language-switch[data-language-switch] { padding-inline: 6px }
+}
+@media(max-width:360px) {
+  .language-switch[data-language-switch] { min-width: 44px; justify-content: center }
+  [data-language-name] { display: none }
+}

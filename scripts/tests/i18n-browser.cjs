@@ -49,7 +49,7 @@ const base=process.env.PACERMIND_PREVIEW_URL || 'http://127.0.0.1:4173/';
  await p.reload();await p.evaluate(()=>window.PM_I18N.ready);
  assert.equal(await p.locator('[data-locale-region]').inputValue(),'JP');assert.equal(await p.locator('[data-locale-language]').inputValue(),'fr');
  assert.equal(await p.locator('[name="title"]').inputValue(),'My original 日本語 plan');checks++;
- for(const [locale,country,want] of [['en-US','JP','ja'],['zh-TW',null,'zh-Hant'],['zh-HK',null,'zh-Hant'],['pt-PT',null,'pt'],['ja-JP','DE','de']]){
+ for(const [locale,country,want] of [['en-US','JP','en'],['zh-TW',null,'zh-Hant'],['zh-HK',null,'zh-Hant'],['pt-PT',null,'pt'],['ja-JP','DE','ja'],['zh-Hans-HK','HK','zh-Hans'],['it-IT','JP','en']]){
   const c=await context(locale,country),q=await c.newPage();await q.goto(base);await q.evaluate(()=>window.PM_I18N.ready);
   assert.equal(await q.locator('html').getAttribute('lang'),want);await c.close();checks++;
  }
@@ -68,14 +68,18 @@ const base=process.env.PACERMIND_PREVIEW_URL || 'http://127.0.0.1:4173/';
  await lp.evaluate(()=>window.PM_I18N.select('ko','KR'));
  await lp.evaluate(()=>window.PM_I18N.ready);
  assert.equal(await lp.locator('html').getAttribute('lang'),'ko');checks++;
- // Typing while an IP-selected catalog downloads cancels the automatic change.
- const race=await context('en-US','DE');
- await race.route('**/assets/locales/de.json',async r=>{await new Promise(resolve=>setTimeout(resolve,450));await r.continue()});
- const rp=await race.newPage();const requested=rp.waitForRequest('**/assets/locales/de.json');
- await rp.goto(base,{waitUntil:'domcontentloaded'});await requested;
- await rp.evaluate(()=>{const input=document.createElement('input');document.body.append(input);input.value='unfinished';input.dispatchEvent(new Event('input',{bubbles:true}))});
- await rp.evaluate(()=>window.PM_I18N.ready);
- assert.equal(await rp.locator('html').getAttribute('lang'),'en');checks++;
+ // Browser order, manual header selection and resetting to automatic.
+ const ordered=await context('en-US','JP');
+ await ordered.addInitScript(()=>Object.defineProperty(navigator,'languages',{value:['it-IT','fr-CA','en-US']}));
+ const op=await ordered.newPage();await op.goto(base);await op.evaluate(()=>window.PM_I18N.ready);
+ assert.equal(await op.locator('[data-language-name]').innerText(),'Français');
+ await op.locator('[data-locale-header]').selectOption('ko');
+ await op.waitForFunction(()=>document.documentElement.lang==='ko');
+ await op.reload();await op.evaluate(()=>window.PM_I18N.ready);
+ assert.equal(await op.locator('[data-language-name]').innerText(),'한국어');
+ await op.locator('[data-locale-auto]').click();
+ await op.waitForFunction(()=>document.documentElement.lang==='fr');
+ await ordered.close();checks++;
  await p.goto(base+'index.html');await p.evaluate(()=>window.PM_I18N.ready);
  await p.locator('[data-locale-region]').selectOption('DE');await p.waitForFunction(()=>document.documentElement.lang==='de');
  await p.screenshot({path:'/tmp/pacermind-i18n-mobile.png',fullPage:true});

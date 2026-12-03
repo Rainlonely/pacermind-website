@@ -449,7 +449,7 @@
   "Use automatic settings": "使用自动设置",
   "Your choice is saved in this browser.": "你的选择将保存在此浏览器。",
   "Website region and language": "网站地区与语言",
-  "On your first visit, our website may estimate your country from your IP address on our own server to select a language and App Store region. We do not request precise location or send your IP to a third-party location service for this purpose. If this lookup is unavailable, we use your browser language. You can change the country and language in the footer; your selection is saved in this browser’s local storage. Your plans and original running notes are not translated or sent for translation.": "首次访问时，网站可能在我们自己的服务器上根据 IP 地址估算国家，以选择语言和 App Store 地区。我们不会为此请求精确位置，也不会将你的 IP 发送给第三方定位服务。识别不可用时，我们使用浏览器语言。你可以在页脚更改国家和语言；选择保存在此浏览器的本地存储中。你的计划和跑步笔记原文不会被翻译或发送用于翻译。",
+  "On your first visit, our website may estimate your country from your IP address on our own server to select your App Store region. We do not request precise location or send your IP to a third-party location service for this purpose. We use the first supported language in your browser preferences, with English as the fallback. You can change the country and language in the footer; your selection is saved in this browser’s local storage. Your plans and original running notes are not translated or sent for translation.": "首次访问时，网站可能在我们自己的服务器上根据 IP 地址估算国家，以选择 App Store 地区。我们不会为此请求精确位置，也不会将你的 IP 发送给第三方定位服务。网站按浏览器的语言偏好顺序匹配，若均不支持则显示英语。你可以在页脚更改国家和语言；选择保存在此浏览器的本地存储中。你的计划和跑步笔记原文不会被翻译或发送用于翻译。",
   "PacerMind home": "PacerMind 首页",
   "PacerMind": "PacerMind",
   "Primary navigation": "主导航",

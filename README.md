@@ -103,8 +103,8 @@ Eight catalogs in `assets/locales/` cover English, Simplified/Traditional Chines
 Japanese, Korean, German, French and Portuguese. `scripts/i18n.js` owns language
 selection, country defaults and the footer; every page uses the same preference.
 Changing country chooses its default language and App Store storefront, and the
-language control can then override it. A stored choice wins over IP/browser
-selection. Browser storage denial and an unavailable country endpoint are safe
+language control can then override it. A stored choice wins over automatic settings. On first visit, the site uses the
+first supported browser language or English. IP detection only selects the storefront. Browser storage denial and an unavailable country endpoint are safe
 fallbacks. The header also provides a compact selector for all eight languages.
 
 Pages remain static HTML with English fallback without JavaScript. Catalogs load

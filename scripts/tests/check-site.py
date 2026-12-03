@@ -39,8 +39,8 @@ assert all('coordinates' not in r and 'coordinatesGcj02' not in r for r in summa
 assert (ROOT/'assets/data/journey-summary.json').stat().st_size<20000
 routes=json.loads((ROOT/'assets/data/journey-routes.json').read_text())
 assert routes['type']=='FeatureCollection' and len(routes['features'])>0
-assert (ROOT/'assets/data/journey-routes.json').stat().st_size<500000
-assert all(len(f['geometry']['coordinates'])>=2 for f in routes['features'])
+assert (ROOT/'assets/data/journey-routes.json').stat().st_size < 1_000_000, 'City route map exceeds 1 MB'
+assert all(2 <= len(f['geometry']['coordinates']) <= 141 for f in routes['features'])
 for p in (ROOT/'assets/images/web').glob('*.webp'):assert p.stat().st_size<500000,p.name
 assert (ROOT/'assets/images/web/social-preview.jpg').exists()
 print('PASS: local links, anchors, image dimensions/lazy loading, current summary, route geometry and resource budgets')

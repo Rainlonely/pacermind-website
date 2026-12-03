@@ -84,14 +84,7 @@ jobs:
           else
             echo 'A newer push exists; this run will not publish.'
           fi
-      - name: Package committed public files
-        if: steps.latest.outputs.publish == 'true'
-        env:
-          DEPLOY_BRANCH: ${{ github.ref_name }}
-        run: |
-          python deploy/package.py --output "$RUNNER_TEMP/website.tar.gz" \
-            --branch "$DEPLOY_BRANCH" --run-number "$GITHUB_RUN_NUMBER"
-      - name: Publish through a restricted SSH receiver
+      - name: Publish changed public files through the restricted SSH receiver
         if: steps.latest.outputs.publish == 'true'
         env:
           WEBSITE_DEPLOY_KEY: ${{ secrets.WEBSITE_DEPLOY_KEY }}
@@ -104,10 +97,14 @@ jobs:
           trap 'rm -f "$key_path" "$hosts_path"' EXIT
           printf '%s\n' "$WEBSITE_DEPLOY_KEY" > "$key_path"
           printf '%s\n' "$WEBSITE_KNOWN_HOSTS" > "$hosts_path"
-          python deploy/upload.py "$RUNNER_TEMP/website.tar.gz" ssh -T -p 2222 -i "$key_path" -o IdentitiesOnly=yes -o BatchMode=yes \
+          receiver=(ssh -T -p 2222 -i "$key_path" -o IdentitiesOnly=yes -o BatchMode=yes \
             -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$hosts_path" \
             -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
-            pacermind-web-deploy@101.132.63.172 deploy
+            pacermind-web-deploy@101.132.63.172)
+          "${receiver[@]}" inventory > "$RUNNER_TEMP/live-inventory.json"
+          python deploy/package.py --inventory "$RUNNER_TEMP/live-inventory.json" \
+            --output "$RUNNER_TEMP/website.tar.gz" --branch "$GITHUB_REF_NAME" --run-number "$GITHUB_RUN_NUMBER"
+          python deploy/upload.py "$RUNNER_TEMP/website.tar.gz" "${receiver[@]}" deploy
       - name: Verify public HTTPS revision
         if: steps.latest.outputs.publish == 'true'
         run: |

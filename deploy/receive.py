@@ -70,7 +70,57 @@ def public_path(name):
     return False
 
 
-def unpack(archive, destination):
+def check_files(files):
+    if (not isinstance(files, dict) or len(files) >= MAX_FILES or not REQUIRED <= files.keys()
+            or not all(public_path(name) and isinstance(digest, str)
+                       and re.fullmatch(r'[a-f0-9]{64}', digest) for name, digest in files.items())):
+        raise ValueError('Invalid target file manifest')
+
+
+def active_inventory(current):
+    files = {}
+    for directory, _, names in os.walk(current):
+        for name in names:
+            path = Path(directory) / name
+            relative = path.relative_to(current).as_posix()
+            if public_path(relative) and not path.is_symlink() and path.is_file():
+                files[relative] = file_hash(path)
+    check_files(files)
+    marker = json.loads((current / 'deployment.json').read_bytes())
+    return {'revision': marker['revision'], 'files': files}
+
+
+def file_hash(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as source:
+        for chunk in iter(lambda: source.read(65536), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def reuse_files(manifest, uploaded, destination, current, total):
+    files = manifest['files']
+    check_files(files)
+    if not uploaded.keys() <= files.keys() or 'deployment.json' not in uploaded:
+        raise ValueError('Unexpected delta members or missing deployment marker')
+    marker = json.loads((current / 'deployment.json').read_bytes())
+    identity = {key: manifest[key] for key in ('revision', 'branch', 'run_number')}
+    if marker['revision'] != manifest.get('base_revision') and marker != identity:
+        raise ValueError('Active revision changed since packaging')
+    for name in files.keys() - uploaded.keys():
+        source = current / name
+        if source.resolve() != source or not source.is_file():
+            raise ValueError('Invalid inherited file: ' + name)
+        total += source.stat().st_size
+        if total > MAX_CONTENT or file_hash(source) != files[name]:
+            raise ValueError('Inherited content exceeds budget or differs: ' + name)
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        # Release files are immutable. No write, chmod or utime on inherited links.
+        os.link(source, target)
+
+
+def unpack(archive, destination, current):
     """Copy regular files only; never call tar's general-purpose extraction."""
     total = 0
     names = set()
@@ -104,15 +154,20 @@ def unpack(archive, destination):
                     digest.update(chunk)
             hashes[name] = digest.hexdigest()
             target.chmod(0o644)
-    if not isinstance(manifest, dict) or manifest.get('version') != 1:
+    if not isinstance(manifest, dict) or manifest.get('version') not in (1, 2):
         raise ValueError('Missing or invalid manifest')
     revision = manifest.get('revision', '')
     number = manifest.get('run_number')
     if (not isinstance(revision, str) or not re.fullmatch(r'[a-f0-9]{40}', revision)
             or manifest.get('branch') != BRANCH
-            or type(number) is not int or not 1 <= number <= 10**12
-            or manifest.get('files') != hashes or not REQUIRED <= hashes.keys()):
+            or type(number) is not int or not 1 <= number <= 10**12):
         raise ValueError('Manifest identity, branch or file hashes do not match')
+    if manifest['version'] == 2:
+        reuse_files(manifest, hashes, destination, current, total)
+        if any(manifest['files'][name] != digest for name, digest in hashes.items()):
+            raise ValueError('Uploaded delta hash mismatch')
+    elif manifest.get('files') != hashes or not REQUIRED <= hashes.keys():
+        raise ValueError('Manifest file hashes do not match')
     marker = json.loads((destination / 'deployment.json').read_text())
     if marker != {key: manifest[key] for key in ('revision', 'branch', 'run_number')}:
         raise ValueError('Public deployment marker does not match manifest')
@@ -152,7 +207,7 @@ def apply_archive(archive, base=BASE, probe=smoke):
     releases.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='staging-', dir=releases) as temporary:
         staged = Path(temporary)
-        manifest = unpack(archive, staged)
+        manifest = unpack(archive, staged, (base / 'current').resolve(strict=True))
         state_file = base / 'state.json'
         state = json.loads(state_file.read_text()) if state_file.exists() else None
         if state and manifest['run_number'] <= state['run_number']:
@@ -196,11 +251,16 @@ def apply_archive(archive, base=BASE, probe=smoke):
 
 
 def main():
-    if os.environ.get('SSH_ORIGINAL_COMMAND') != 'deploy':
-        raise ValueError('This key only accepts the deploy command')
+    command = os.environ.get('SSH_ORIGINAL_COMMAND')
+    if command not in ('inventory', 'deploy'):
+        raise ValueError('Expected inventory or deploy')
     os.umask(0o022)
     BASE.mkdir(exist_ok=True)
     with (BASE / 'deploy.lock').open('a') as lock:
+        if command == 'inventory':
+            fcntl.flock(lock, fcntl.LOCK_SH)
+            print(json.dumps(active_inventory((BASE / 'current').resolve(strict=True))))
+            return
         fcntl.flock(lock, fcntl.LOCK_EX)
         with tempfile.TemporaryFile(dir=BASE) as archive:
             size = 0

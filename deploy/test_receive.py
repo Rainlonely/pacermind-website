@@ -13,16 +13,22 @@ from unittest.mock import patch
 import receive
 
 
-def archive(number=1, revision='a' * 40, extra=None, mismatch=False, branch=receive.BRANCH):
+def archive(number=1, revision='a' * 40, extra=None, mismatch=False, branch=receive.BRANCH,
+            changes=None, inventory=None):
     marker = {'revision': revision, 'branch': branch, 'run_number': number}
     files = {name: b'synthetic file' for name in receive.REQUIRED}
     for name in receive.PAGES:
         files[name] = '<html><footer>沪ICP备2025147756号-3</footer></html>'.encode()
     files['deployment.json'] = json.dumps(marker).encode()
+    files.update(changes or {})
     hashes = {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
     if mismatch:
         hashes['index.html'] = '0' * 64
     manifest = {'version': 1, **marker, 'files': hashes}
+    if inventory is not None:
+        manifest.update(version=2, base_revision=inventory['revision'])
+        files = {name: data for name, data in files.items()
+                 if name == 'deployment.json' or hashes[name] != inventory['files'].get(name)}
     data = io.BytesIO()
     with tarfile.open(fileobj=data, mode='w:gz') as bundle:
         for name, content in files.items():
@@ -108,6 +114,38 @@ class ReceiverTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 receive.apply_archive(data, self.base, lambda _: None)
         self.assertEqual(os.readlink(self.base / 'current'), 'releases/5-aaaaaaaaaaaa')
+
+    def test_delta_reuses_unchanged_files_and_handles_updates_and_deletions(self):
+        retired = 'assets/data/old.json'
+        added = 'assets/data/new.json'
+        live = self.base / 'current'
+        receive.apply_archive(archive(changes={retired: b'old'}), self.base, lambda _: None)
+        previous = live.resolve()
+        baseline = receive.active_inventory(previous)
+        def update():
+            return archive(2, 'b' * 40, inventory=baseline,
+                           changes={added: b'new', 'robots.txt': b'updated'})
+
+        receive.apply_archive(update(), self.base, lambda _: None)
+        self.assertEqual((live / added).read_bytes(), b'new')
+        self.assertEqual((live / 'robots.txt').read_bytes(), b'updated')
+        self.assertFalse((live / retired).exists())
+        self.assertTrue((previous / retired).exists())
+        self.assertEqual((previous / 'robots.txt').read_bytes(), b'synthetic file')
+        self.assertTrue((previous / 'index.html').samefile(live / 'index.html'))
+        receive.apply_archive(update(), self.base, lambda _: None)
+
+    def test_delta_rejects_stale_base_and_damaged_inherited_content(self):
+        receive.apply_archive(archive(), self.base, lambda _: None)
+        live = (self.base / 'current').resolve()
+        baseline = receive.active_inventory(live)
+        with self.assertRaisesRegex(ValueError, 'Active revision'):
+            receive.apply_archive(archive(2, 'b' * 40, inventory=dict(baseline, revision='c' * 40)),
+                                  self.base, lambda _: self.fail())
+        (live / 'robots.txt').write_bytes(b'unexpected')
+        with self.assertRaisesRegex(ValueError, 'Inherited content'):
+            receive.apply_archive(archive(2, 'b' * 40, inventory=baseline), self.base, lambda _: self.fail())
+        self.assertEqual((self.base / 'current').resolve(), live)
 
     def test_retention_preserves_previous_release(self):
         for number in range(1, 8):

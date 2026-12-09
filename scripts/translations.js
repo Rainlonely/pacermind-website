@@ -157,13 +157,10 @@ window.PM_TRANSLATIONS = {
       "support.channel.xhs.label": "Xiaohongshu",
       "support.channel.xhs.title": "Training notes and updates",
       "support.channel.xhs.meta": "Follow Rain's running and product posts",
-      "support.channel.discord.label": "Discord",
-      "support.channel.discord.title": "Join the community",
-      "support.channel.discord.meta":
+      "support.channel.reddit.label": "Reddit",
+      "support.channel.reddit.title": "Join the community",
+      "support.channel.reddit.meta":
         "Discuss training, plans, and product ideas",
-      "support.channel.wechat.label": "WeChat",
-      "support.channel.wechat.title": "Official account",
-      "support.channel.wechat.meta": "Scan the QR code to follow",
     },
     zh: {
       "support.eyebrow": "支持中心",
@@ -175,12 +172,9 @@ window.PM_TRANSLATIONS = {
       "support.channel.xhs.label": "小红书",
       "support.channel.xhs.title": "训练分享与更新",
       "support.channel.xhs.meta": "看看 Rain 的跑步与产品记录",
-      "support.channel.discord.label": "Discord",
-      "support.channel.discord.title": "加入社区",
-      "support.channel.discord.meta": "讨论训练、计划和产品想法",
-      "support.channel.wechat.label": "微信公众号",
-      "support.channel.wechat.title": "雨哥在吗",
-      "support.channel.wechat.meta": "微信扫码关注公众号",
+      "support.channel.reddit.label": "Reddit",
+      "support.channel.reddit.title": "加入社区",
+      "support.channel.reddit.meta": "讨论训练、计划和产品想法",
     },
   },
 };

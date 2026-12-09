@@ -832,8 +832,8 @@ figcaption {
     background: linear-gradient(180deg, rgba(255, 36, 66, 0.16), color-mix(in srgb, var(--color-surface) 78%, transparent));
 }
 
-.support-channel-discord {
-    background: linear-gradient(180deg, rgba(88, 101, 242, 0.18), color-mix(in srgb, var(--color-surface) 78%, transparent));
+.support-channel-reddit {
+    background: linear-gradient(180deg, rgba(255, 69, 0, 0.16), color-mix(in srgb, var(--color-surface) 78%, transparent));
 }
 
 .support-channel img {
@@ -846,8 +846,8 @@ figcaption {
 }
 
 .support-channel-red img {
-    aspect-ratio: 4 / 5;
-    object-position: top center;
+    height: auto;
+    object-fit: contain;
 }
 
 .journey-section {

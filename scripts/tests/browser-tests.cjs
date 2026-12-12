@@ -248,10 +248,28 @@ const key = 'pacermind-plan-draft-v1';
       assert.equal(await p.locator('[data-skip]').isVisible(), false);
     }
     if (name === 'notes.html') {
-      assert.ok((await p.locator('.note-entry').count()) > 0);
+      const original = p.locator('.note-original').first();
+      await original.waitFor({state: 'attached'});
+      const run = await original.textContent();
       await p.locator('[data-tab="development"]').click();
-      assert.ok((await p.locator('.notes-empty').innerText()).includes('Development notes will appear'));
+      await p.locator('[data-version-jump]').waitFor();
+      assert.equal(new URL(p.url()).hash, '#development');
+      const versions = require('../../assets/data/notes-index.json').development.map(n => 'v' + n.version);
+      assert.deepEqual(await p.locator('.dev-note').evaluateAll(nodes => nodes.map(n => n.id)), versions);
+      await p.locator('[data-version-jump]').selectOption('v2.3.0');
+      await p.waitForURL('**/notes.html#v2.3.0');
+      await p.reload();
+      const selected = p.locator('.dev-note[aria-current="location"]');
+      await selected.waitFor();
+      assert.equal(await selected.locator('h2').innerText(), require('../../assets/data/development/en.json')['2.3.0'].title);
+      const {y} = await selected.boundingBox();
+      assert.ok(y >= 80 && y < 250, 'Direct link should show the note below the header');
+      await p.locator('.dev-index a').last().click();
+      await p.waitForURL('**/notes.html#v1.*');
+      await p.goBack();
+      assert.equal(new URL(p.url()).hash, '#v2.3.0');
       await p.locator('[data-tab="running"]').click();
+      assert.equal(await original.textContent(), run);
     }
     await p.setViewportSize({
       width: 375,
@@ -309,6 +327,9 @@ const key = 'pacermind-plan-draft-v1';
   assert.equal(prefixPage.url(),prefix+'notes.html');
   await prefixPage.reload();
   await prefixPage.locator('.note-entry').first().waitFor();
+  await prefixPage.locator('[data-tab="development"]').click();
+  await prefixPage.locator('.dev-note').first().waitFor();
+  assert.equal(prefixPage.url(),prefix+'notes.html#development');
   checks++;
   assert.deepEqual(errors, []);
   assert.equal(requests.filter(u => u.startsWith(base) && /journey\.json/.test(u)).length, 0);

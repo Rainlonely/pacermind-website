@@ -15,6 +15,7 @@ const base=process.env.PACERMIND_PREVIEW_URL || 'http://127.0.0.1:4173/';
  const ctx=await context();const p=await ctx.newPage();
  for(const page of ['index.html','privacy.html','support.html','planner.html','notes.html']){
   await p.goto(base+page);await p.evaluate(()=>window.PM_I18N.ready);
+  if(page==='notes.html')await p.locator('[data-tab="development"]').click();
   for(const language of ['en','zh-Hans','zh-Hant','ja','ko','de','fr','pt']){
    await p.locator('[data-locale-language]').selectOption(language);
    await p.waitForFunction(l=>document.documentElement.lang===l,language);
@@ -40,6 +41,14 @@ const base=process.env.PACERMIND_PREVIEW_URL || 'http://127.0.0.1:4173/';
    if(page==='planner.html'){
     await p.locator('[name="title"]').fill('My original 日本語 plan');
     await p.locator('[name="goal"]').fill('Keep this original text');
+   }
+   if(page==='notes.html'){
+    const posts=JSON.parse(fs.readFileSync(`assets/data/development/${language}.json`,'utf8'));
+    await p.locator('.dev-note').first().waitFor();
+    const content=await p.locator('.dev-note').evaluateAll(nodes=>nodes.map(n=>[
+     n.id.slice(1), n.querySelector('h2').textContent, n.querySelector('p').textContent
+    ]));
+    assert.deepEqual(content,Object.entries(posts).map(([v,n])=>[v,n.title,n.body]));
    }
    checks++;
   }

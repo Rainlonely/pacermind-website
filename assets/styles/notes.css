@@ -1,0 +1,114 @@
+/* Match the paper and serif headings on the journal cover. */
+body[data-page="notes"] {
+  --note-serif: Georgia, "Songti SC", "Songti TC", "Noto Serif CJK SC", "Yu Mincho", serif;
+  --note-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --grain: url("../images/field-journal/paper.png");
+  background-image: var(--grain);
+}
+[data-page="notes"] header { background-image: var(--grain) }
+#notes { max-width: 1020px; margin: auto }
+.notes-heading { margin: 8px 0 32px }
+.notes-heading h1 {
+  margin: 16px 0;
+  font: 400 clamp(40px, 5vw, 68px)/1.07 var(--note-serif);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.notes-heading h1:lang(zh), .notes-heading h1:lang(ja), .notes-heading h1:lang(ko) {
+  font-size: clamp(30px, 5vw, 58px);
+  line-height: 1.24;
+}
+.notes-tabs {
+  margin: 0;
+  gap: clamp(16px, 4vw, 38px);
+  border-bottom: 1px solid var(--color-line);
+}
+.notes-tabs button, .notes-tabs button[aria-pressed=true] {
+  padding: 10px 0 12px;
+  margin: 0 0 -1px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.notes-tabs button:hover, .notes-tabs button[aria-pressed=true] { color: var(--color-ink) }
+.notes-tabs button[aria-pressed=true] { border-color: var(--color-route) }
+.notes-caption {
+  margin: 16px 0 28px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+.dev-archive {
+  display: grid;
+  grid-template-columns: minmax(215px, 24%) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 100px);
+  align-items: start;
+}
+.dev-index {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.dev-index select { margin: 0 0 12px; cursor: pointer; font-size: 14px }
+.dev-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 50px;
+  color: var(--color-ink-soft);
+  border-bottom: 1px solid var(--color-line);
+  font: 12px var(--note-mono);
+}
+.dev-index b { color: var(--color-ink); font: 700 23px var(--font-display) }
+.dev-index a:hover b, .dev-index a:hover { color: var(--color-route) }
+.dev-note { padding: 34px 0 38px; overflow-wrap: anywhere }
+.dev-note:first-child { padding-top: 0; border-top: 0 }
+.dev-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 12px/1.6 var(--note-mono);
+  color: var(--color-ink-soft);
+}
+.dev-meta a { color: var(--color-route); font-weight: 700; font-size: 14px }
+.dev-meta a:hover { text-decoration: underline }
+.dev-meta time::before { content: "·"; margin-right: 14px }
+.dev-note h2 {
+  margin: 10px 0 12px;
+  font: 600 clamp(24px, 2.2vw, 31px)/1.35 var(--note-serif);
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.dev-note p { margin: 0; font-size: 17px; line-height: 1.85 }
+.dev-note[aria-current="location"] h2 { color: var(--color-route) }
+.dev-note:focus-visible {
+  outline: none;
+  box-shadow: -3px 0 var(--color-route);
+  padding-inline-start: 14px;
+}
+@media (max-width: 780px) {
+  .dev-archive { display: block }
+  .dev-index {
+    top: 66px;
+    z-index: 1;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 8px 0;
+    background: var(--color-paper) var(--grain);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .dev-index select { margin: 0; font-size: 16px }
+  .dev-index a { justify-content: center; min-width: 40px; min-height: 44px; border: 0 }
+  .dev-index a span { display: none }
+  .dev-index b { font-size: 20px }
+  .dev-note { padding: 26px 0; scroll-margin-top: 56px }
+  .dev-note p { font-size: 16px }
+  .notes-caption { margin: 14px 0 }
+  .notes-tabs button, .notes-tabs button[aria-pressed=true] { font-size: 14px }
+}

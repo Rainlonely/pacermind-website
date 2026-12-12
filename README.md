@@ -97,6 +97,24 @@ month files, and the daily publishing wrapper stages them alongside the summary.
 Run `node --test scripts/tests/journey-calendar.test.cjs` and, against a local server,
 `node scripts/tests/journey-calendar-browser.cjs` to check calendar behavior.
 
+## Development notes
+
+`notes.html#development` opens the archive. Link to an entry with its exact iOS
+version, for example `notes.html#v2.3.0`. The running tab keeps the original
+published journal text.
+
+For each new iOS version, add a row at the top of `assets/data/notes-index.json`
+and a short first-person entry under the same version in each file in
+`assets/data/development/`. Use the date the main app's marketing version changed.
+Check the commits since the previous change for one idea worth writing about.
+Build numbers and new targets that reuse the same version need no extra entry.
+Files under `assets/` are public. Keep drafts, commit references, and internal
+implementation details outside this directory.
+
+Run `python3 scripts/tests/check-locales.py` and the browser checks in
+`scripts/tests/browser-tests.cjs` and `scripts/tests/i18n-browser.cjs` against the
+local preview to verify the archive and version links.
+
 ## Website languages (local implementation, not released)
 
 Eight catalogs in `assets/locales/` cover English, Simplified/Traditional Chinese,

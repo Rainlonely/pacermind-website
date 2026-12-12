@@ -41,7 +41,7 @@ body[data-page="notes"] {
   color: var(--color-ink-soft);
   font-size: 14px;
 }
-.dev-archive {
+.dev-archive, .run-note {
   display: grid;
   grid-template-columns: minmax(215px, 24%) minmax(0, 1fr);
   gap: clamp(40px, 7vw, 100px);
@@ -66,33 +66,59 @@ body[data-page="notes"] {
 }
 .dev-index b { color: var(--color-ink); font: 700 23px var(--font-display) }
 .dev-index a:hover b, .dev-index a:hover { color: var(--color-route) }
-.dev-note { padding: 34px 0 38px; overflow-wrap: anywhere }
-.dev-note:first-child { padding-top: 0; border-top: 0 }
-.dev-meta {
+.note-entry { padding: 34px 0 38px; border-top: 1px solid var(--color-line); overflow-wrap: anywhere }
+.note-entry:first-child { padding-top: 0; border-top: 0 }
+.note-meta {
   display: flex;
   align-items: center;
   gap: 14px;
   font: 12px/1.6 var(--note-mono);
   color: var(--color-ink-soft);
 }
-.dev-meta a { color: var(--color-route); font-weight: 700; font-size: 14px }
-.dev-meta a:hover { text-decoration: underline }
-.dev-meta time::before { content: "·"; margin-right: 14px }
-.dev-note h2 {
+.note-meta :is(a, time):first-child { color: var(--color-route); font-weight: 700; font-size: 14px }
+.note-meta a:hover { text-decoration: underline }
+.note-meta a + time::before { content: "·"; margin-right: 14px }
+.note-entry h2 {
   margin: 10px 0 12px;
   font: 600 clamp(24px, 2.2vw, 31px)/1.35 var(--note-serif);
   letter-spacing: -.025em;
   text-wrap: pretty;
 }
-.dev-note p { margin: 0; font-size: 17px; line-height: 1.85 }
-.dev-note[aria-current="location"] h2 { color: var(--color-route) }
+.note-entry p { margin: 0; font-size: 17px; line-height: 1.85 }
+.note-original { white-space: pre-wrap }
+.run-note .note-meta { flex-direction: column; align-items: start; gap: 4px }
+.run-note details { min-width: 0; margin: 0; padding: 0; border: 0 }
+.run-note summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+  min-height: 44px;
+}
+.run-note summary::-webkit-details-marker { display: none }
+.run-note summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border: solid var(--color-route);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.run-note details[open] summary::after { transform: rotate(225deg) }
+.run-note summary h2 { margin: 0 }
+.run-note details[open] summary { margin-bottom: 12px }
+.run-note summary:hover, .note-entry[aria-current="location"] h2 { color: var(--color-route) }
 .dev-note:focus-visible {
   outline: none;
   box-shadow: -3px 0 var(--color-route);
   padding-inline-start: 14px;
 }
 @media (max-width: 780px) {
-  .dev-archive { display: block }
+  .dev-archive, .run-note { display: block }
+  .run-note .note-meta { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-bottom: 8px }
   .dev-index {
     top: 66px;
     z-index: 1;
@@ -107,8 +133,9 @@ body[data-page="notes"] {
   .dev-index a { justify-content: center; min-width: 40px; min-height: 44px; border: 0 }
   .dev-index a span { display: none }
   .dev-index b { font-size: 20px }
-  .dev-note { padding: 26px 0; scroll-margin-top: 56px }
-  .dev-note p { font-size: 16px }
+  .note-entry { padding: 26px 0 }
+  .dev-note { scroll-margin-top: 56px }
+  .note-entry p { font-size: 16px }
   .notes-caption { margin: 14px 0 }
   .notes-tabs button, .notes-tabs button[aria-pressed=true] { font-size: 14px }
 }

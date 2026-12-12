@@ -24,12 +24,15 @@ async function runningNotes({running}) {
     throw Error('source');
   }
   const {runs} = await load(running.source);
-  return runs.slice(0, 10).filter(r => r.note?.trim()).map(r => `
-    <article class="note-entry" id="run-${esc(r.id)}">
-      <span class="small-label">${esc(r.date)} · ${esc(r.distanceKm)} km · ${esc(r.duration)} · ${t('Published / original', '已公开 / 原文')}</span>
-      <h2>${esc(r.title)}</h2>
-      <details><summary>${esc(r.note.trim().split('\n')[0])}</summary>
-        <p class="note-original" lang="zh-Hans">${esc(r.note)}</p>
+  return runs.slice(0, running.limit).filter(r => r.note?.trim()).map(r => `
+    <article class="note-entry run-note" id="run-${esc(r.id)}">
+      <div class="note-meta">
+        <time datetime="${esc(r.date)}">${esc(r.date)}</time>
+        <span>${esc(r.distanceKm)} km · ${esc(r.duration)}</span>
+      </div>
+      <details>
+        <summary><h2 dir="auto">${esc(r.title?.trim() || t('Run', '跑步'))}</h2></summary>
+        <p class="note-original" dir="auto">${esc(r.note)}</p>
       </details>
     </article>`).join('');
 }
@@ -59,7 +62,7 @@ async function developmentNotes({development}, lang) {
     <div class="dev-pages">
       ${entries.map(({version, date}) => `
         <article class="note-entry dev-note" id="v${version}" tabindex="-1">
-          <div class="dev-meta"><a href="#v${version}">v${version}</a>
+          <div class="note-meta"><a href="#v${version}">v${version}</a>
             <time datetime="${esc(date)}">${esc(date)}</time>
           </div>
           <h2>${esc(copy[version].title)}</h2>
@@ -79,6 +82,7 @@ function markEntry(scroll = false) {
   const entry = document.getElementById(location.hash.slice(1));
   if (!entry?.matches('.note-entry')) return;
   entry.setAttribute('aria-current', 'location');
+  if (entry.matches('.run-note')) entry.querySelector('details').open = true;
   if (scroll) entry.scrollIntoView({behavior: 'instant'});
 }
 

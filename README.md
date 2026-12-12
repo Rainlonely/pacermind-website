@@ -97,11 +97,16 @@ month files, and the daily publishing wrapper stages them alongside the summary.
 Run `node --test scripts/tests/journey-calendar.test.cjs` and, against a local server,
 `node scripts/tests/journey-calendar-browser.cjs` to check calendar behavior.
 
-## Development notes
+## Running and development notes
+
+`notes.html#running` shows entries with notes from the latest ten published
+activities. Selecting a title opens that activity's original text. The sync
+script follows the iOS Journey title order for runs with notes, taking the
+first available plan title, event name, custom title or original name. Only
+the display title is exported from linked plans and events.
 
 `notes.html#development` opens the archive. Link to an entry with its exact iOS
-version, for example `notes.html#v2.3.0`. The running tab keeps the original
-published journal text.
+version, for example `notes.html#v2.3.0`.
 
 For each new iOS version, add a row at the top of `assets/data/notes-index.json`
 and a short first-person entry under the same version in each file in

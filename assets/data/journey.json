@@ -1971,7 +1971,7 @@
     {
       "id": "01a25d45-0e79-7b34-b78e-6ddad50019a2",
       "date": "2026-12-10",
-      "title": "Easy Run",
+      "title": "积累有效耐力",
       "type": "easy",
       "distanceKm": 9.28,
       "duration": "48:16",
@@ -3906,7 +3906,7 @@
     {
       "id": "01a25563-62fd-733c-9834-9aa909163f0f",
       "date": "2026-12-08",
-      "title": "Easy Run",
+      "title": "找回有氧节奏",
       "type": "easy",
       "distanceKm": 8.94,
       "duration": "50:18",
@@ -5841,7 +5841,7 @@
     {
       "id": "01a248bb-b262-703a-85e0-0e17a62b58e8",
       "date": "2026-12-06",
-      "title": "Easy Run",
+      "title": "巩固连续耐力",
       "type": "easy",
       "distanceKm": 8.92,
       "duration": "42:33",
@@ -7776,7 +7776,7 @@
     {
       "id": "01a23e5e-e80c-720a-83bd-d497563d14e4",
       "date": "2026-12-04",
-      "title": "Interval Session",
+      "title": "Coros 验收",
       "type": "interval",
       "distanceKm": 6.92,
       "duration": "40:57",
@@ -9711,7 +9711,7 @@
     {
       "id": "01a23907-345b-7fa8-9eb9-66badbce10ef",
       "date": "2026-12-03",
-      "title": "Easy Run",
+      "title": "找回自然步态",
       "type": "easy",
       "distanceKm": 12.35,
       "duration": "1:12:06",
@@ -11646,7 +11646,7 @@
     {
       "id": "01a22eb1-2a13-7062-8b9b-f43f23b0e39d",
       "date": "2026-12-01",
-      "title": "Easy Run",
+      "title": "稳住有氧呼吸",
       "type": "easy",
       "distanceKm": 12.68,
       "duration": "1:14:46",
@@ -13581,7 +13581,7 @@
     {
       "id": "01a21f79-8099-7294-b6d9-8e2409429a9a",
       "date": "2026-11-28",
-      "title": "Easy Run",
+      "title": "巩固无痛跑感",
       "type": "easy",
       "distanceKm": 14.78,
       "duration": "1:13:31",
@@ -17451,7 +17451,7 @@
     {
       "id": "01a21535-27e7-730e-931e-977b13d82333",
       "date": "2026-11-26",
-      "title": "Easy Run",
+      "title": "稳住舒适节奏",
       "type": "easy",
       "distanceKm": 4.23,
       "duration": "24:17",
@@ -19386,7 +19386,7 @@
     {
       "id": "01a20ab7-e498-7ba4-8142-2ef52f02a837",
       "date": "2026-11-24",
-      "title": "Easy Run",
+      "title": "重新感受轻松",
       "type": "easy",
       "distanceKm": 3.63,
       "duration": "20:37",
@@ -21321,7 +21321,7 @@
     {
       "id": "01a1fbab-f4c4-7188-9bf8-e279b480f556",
       "date": "2026-11-21",
-      "title": "Easy Run",
+      "title": "确认恢复反应",
       "type": "easy",
       "distanceKm": 6.54,
       "duration": "35:28",
@@ -25191,7 +25191,7 @@
     {
       "id": "01a1dc90-2fdf-7538-aa30-39a9154d8171",
       "date": "2026-11-15",
-      "title": "Easy Run",
+      "title": "巩固恢复反应",
       "type": "easy",
       "distanceKm": 5.0,
       "duration": "30:54",
@@ -30996,7 +30996,7 @@
     {
       "id": "01a1d220-c137-7bf4-8009-9535af526648",
       "date": "2026-11-13",
-      "title": "Easy Run",
+      "title": "守住舒适节奏",
       "type": "easy",
       "distanceKm": 4.7,
       "duration": "30:29",
@@ -34866,7 +34866,7 @@
     {
       "id": "01a1c2c4-5533-783d-9896-ce2b2fa2d57c",
       "date": "2026-11-10",
-      "title": "Easy Run",
+      "title": "轻步观察跟腱",
       "type": "easy",
       "distanceKm": 5.15,
       "duration": "30:20",
@@ -38736,7 +38736,7 @@
     {
       "id": "01a1b3c8-fdb0-76bd-b21a-54a74f141ed2",
       "date": "2026-11-07",
-      "title": "Easy Run",
+      "title": "确认恢复反应",
       "type": "easy",
       "distanceKm": 6.21,
       "duration": "38:20",
@@ -42606,7 +42606,7 @@
     {
       "id": "01a1a900-b61a-789b-b51b-6ae29fde9cfe",
       "date": "2026-11-05",
-      "title": "Easy Run",
+      "title": "试探轻松步态",
       "type": "easy",
       "distanceKm": 4.29,
       "duration": "29:46",
@@ -44541,7 +44541,7 @@
     {
       "id": "db4a0307-b977-42c7-aeef-3248e5a9cb8a",
       "date": "2026-11-03",
-      "title": "Easy Run",
+      "title": "散步舒缓小腿",
       "type": "easy",
       "distanceKm": 2.04,
       "duration": "22:33",
@@ -48411,7 +48411,7 @@
     {
       "id": "0225a9cd-2dc0-4358-b72a-22b8f9249ee5",
       "date": "2026-11-01",
-      "title": "Long Run",
+      "title": "杭州马拉松",
       "type": "long",
       "distanceKm": 42.5,
       "duration": "3:14:05",
@@ -50346,7 +50346,7 @@
     {
       "id": "62a1b6f1-e007-4ac5-b2ce-30989710a612",
       "date": "2026-11-01",
-      "title": "晨间跑步",
+      "title": "杭马热身",
       "type": "easy",
       "distanceKm": 2.69,
       "duration": "18:04",
@@ -58086,7 +58086,7 @@
     {
       "id": "6bb77ed6-ee60-4c2a-8b73-e8e0d66bda08",
       "date": "2026-10-31",
-      "title": "Easy Run",
+      "title": "西湖打卡",
       "type": "easy",
       "distanceKm": 11.23,
       "duration": "1:08:51",
@@ -61956,7 +61956,7 @@
     {
       "id": "1fad2e6b-dca1-42f4-87df-70a64f81ec61",
       "date": "2026-10-29",
-      "title": "Easy Run",
+      "title": "轻松迎接比赛",
       "type": "easy",
       "distanceKm": 4.17,
       "duration": "21:04",
@@ -63891,7 +63891,7 @@
     {
       "id": "2dd9e4fd-7114-4ee5-aa7e-49082dd4c067",
       "date": "2026-10-27",
-      "title": "Easy Run",
+      "title": "保留轻快步感",
       "type": "easy",
       "distanceKm": 5.09,
       "duration": "35:54",
@@ -67761,7 +67761,7 @@
     {
       "id": "68596702-7bcc-419d-a500-4b0f98010349",
       "date": "2026-10-25",
-      "title": "Easy Run",
+      "title": "留住有氧感觉",
       "type": "easy",
       "distanceKm": 10.13,
       "duration": "49:51",
@@ -71631,7 +71631,7 @@
     {
       "id": "42d9e5f6-23d9-4e65-b857-d52b77861685",
       "date": "2026-10-23",
-      "title": "Easy Run",
+      "title": "延续轻松体感",
       "type": "easy",
       "distanceKm": 5.05,
       "duration": "27:15",
@@ -73566,7 +73566,7 @@
     {
       "id": "438f0b25-6872-4fd6-a364-2fa775b1ddea",
       "date": "2026-10-21",
-      "title": "Tempo Run",
+      "title": "唤醒比赛节奏",
       "type": "tempo",
       "distanceKm": 11.3,
       "duration": "1:04:44",
@@ -77436,7 +77436,7 @@
     {
       "id": "1d27ae7c-7534-41b6-93ed-5cb6f00a6387",
       "date": "2026-10-18",
-      "title": "Easy Run",
+      "title": "稳住恢复节奏",
       "type": "easy",
       "distanceKm": 17.66,
       "duration": "1:31:35",
@@ -81306,7 +81306,7 @@
     {
       "id": "88a00bcf-5750-47f2-8d57-7c07034763fb",
       "date": "2026-10-17",
-      "title": "Easy Run",
+      "title": "试探脚踝耐受",
       "type": "easy",
       "distanceKm": 5.61,
       "duration": "29:15",
@@ -89046,7 +89046,7 @@
     {
       "id": "44c40c7b-cf89-48f8-8646-4aa602b2aecf",
       "date": "2026-10-14",
-      "title": "Easy Run",
+      "title": "睡得好，活动一下",
       "type": "easy",
       "distanceKm": 6.82,
       "duration": "37:18",
@@ -90981,7 +90981,7 @@
     {
       "id": "b1bc205c-5b23-4b19-afcd-44e50e9e977d",
       "date": "2026-10-11",
-      "title": "Trail Run",
+      "title": "Go野社区赛，惠山一枝花",
       "type": "trail",
       "distanceKm": 17.94,
       "duration": "3:15:42",
@@ -92916,7 +92916,7 @@
     {
       "id": "12a4fa38-a64a-4827-8776-81b8a93a02f7",
       "date": "2026-10-09",
-      "title": "Easy Run",
+      "title": "松开长跑余疲",
       "type": "easy",
       "distanceKm": 8.46,
       "duration": "45:22",
@@ -96786,7 +96786,7 @@
     {
       "id": "762392d4-83e8-4425-a1f3-5ea756b9d68d",
       "date": "2026-10-05",
-      "title": "Long Run",
+      "title": "重启周末长跑",
       "type": "long",
       "distanceKm": 21.33,
       "duration": "1:49:15",
@@ -98721,7 +98721,7 @@
     {
       "id": "d79e4636-5eaa-49ce-8cd8-fa1b0969dd80",
       "date": "2026-09-29",
-      "title": "Easy Run",
+      "title": "重新接上节奏",
       "type": "easy",
       "distanceKm": 8.93,
       "duration": "51:08",
@@ -100656,7 +100656,7 @@
     {
       "id": "29602c10-ef81-400f-ba21-808a3d51599e",
       "date": "2026-09-27",
-      "title": "Easy Run",
+      "title": "受控稳态跑",
       "type": "easy",
       "distanceKm": 10.37,
       "duration": "1:04:51",
@@ -102591,7 +102591,7 @@
     {
       "id": "67414f4b-c873-4605-8b42-73d9a546064d",
       "date": "2026-09-25",
-      "title": "Long Run",
+      "title": "轻松耐力长跑",
       "type": "long",
       "distanceKm": 10.03,
       "duration": "47:42",
@@ -106461,7 +106461,7 @@
     {
       "id": "ac6296d0-5abb-44ec-a165-91209c70affc",
       "date": "2026-09-23",
-      "title": "Easy Run",
+      "title": "受控稳态跑",
       "type": "easy",
       "distanceKm": 7.05,
       "duration": "33:24",
@@ -110331,7 +110331,7 @@
     {
       "id": "c68c9e10-9ca9-4442-9ac4-3d40d814c19c",
       "date": "2026-09-21",
-      "title": "Easy Run",
+      "title": "5.0 km",
       "type": "easy",
       "distanceKm": 5.03,
       "duration": "24:31",
@@ -116136,7 +116136,7 @@
     {
       "id": "bd842e71-46d8-4f27-879b-9887dcc002f2",
       "date": "2026-09-19",
-      "title": "Easy Run",
+      "title": "ultra4 开光跑",
       "type": "easy",
       "distanceKm": 11.38,
       "duration": "1:01:24",
@@ -125811,7 +125811,7 @@
     {
       "id": "bd0b6987-3255-4e47-b2ef-67821cb22eef",
       "date": "2026-09-12",
-      "title": "午后跑步",
+      "title": "恢复跑 40 分钟",
       "type": "easy",
       "distanceKm": 10.37,
       "duration": "53:36",
@@ -127746,7 +127746,7 @@
     {
       "id": "d80c2734-afef-4487-81d0-57189e5f36b8",
       "date": "2026-09-12",
-      "title": "Saturday Afternoon Run",
+      "title": "恢复跑 40 分钟",
       "type": "easy",
       "distanceKm": 10.53,
       "duration": "52:41",
@@ -131616,7 +131616,7 @@
     {
       "id": "bc3a0ad7-219f-43e1-9f26-8e3388c32a09",
       "date": "2026-09-11",
-      "title": "Easy Run",
+      "title": "轻松有氧 60 分钟",
       "type": "easy",
       "distanceKm": 10.04,
       "duration": "48:59",
@@ -137421,7 +137421,7 @@
     {
       "id": "acb95757-f97c-4fd4-a065-d30c34cc7922",
       "date": "2026-09-10",
-      "title": "Tempo Run",
+      "title": "恢复跑 45 分钟",
       "type": "tempo",
       "distanceKm": 8.8,
       "duration": "45:09",
@@ -141291,7 +141291,7 @@
     {
       "id": "b6b636d6-267e-4e9c-a382-835b5ae4959c",
       "date": "2026-09-08",
-      "title": "Easy Run",
+      "title": "恢复跑 60 分钟",
       "type": "easy",
       "distanceKm": 8.06,
       "duration": "52:24",
@@ -145161,7 +145161,7 @@
     {
       "id": "4be93818-efbd-4713-b571-88baedfb35e1",
       "date": "2026-09-06",
-      "title": "Long Run",
+      "title": "周六稳定长跑",
       "type": "long",
       "distanceKm": 24.32,
       "duration": "2:05:26",
@@ -147096,7 +147096,7 @@
     {
       "id": "afeb0bd8-601b-4b2f-8262-f89ce0eec88a",
       "date": "2026-09-04",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 9.58,
       "duration": "53:30",
@@ -149031,7 +149031,7 @@
     {
       "id": "401dc772-cc39-4f14-93a8-5d33c8558d68",
       "date": "2026-09-04",
-      "title": "晨间跑步",
+      "title": "有氧跑+昨天的恢复跑落下的跑量",
       "type": "easy",
       "distanceKm": 19.2,
       "duration": "1:48:03",
@@ -150966,7 +150966,7 @@
     {
       "id": "2b0effca-7581-4a7c-8f7f-0e717602b456",
       "date": "2026-09-04",
-      "title": "Easy Run",
+      "title": "稳定有氧跑",
       "type": "easy",
       "distanceKm": 10.19,
       "duration": "1:00:22",
@@ -154836,7 +154836,7 @@
     {
       "id": "82500675-c12f-494f-91e9-5984d0dc7cfa",
       "date": "2026-09-02",
-      "title": "Race-like Run",
+      "title": "4 x 2km M 配速",
       "type": "race_like",
       "distanceKm": 11.66,
       "duration": "1:07:31",
@@ -158706,7 +158706,7 @@
     {
       "id": "b9b927fe-631b-4c3d-8bf6-4f333f504541",
       "date": "2026-09-01",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 6.96,
       "duration": "50:09",
@@ -160641,7 +160641,7 @@
     {
       "id": "1663621f-b21c-4265-a74c-42e5af0937c9",
       "date": "2026-08-30",
-      "title": "Easy Run",
+      "title": "稳定有氧跑",
       "type": "easy",
       "distanceKm": 10.1,
       "duration": "50:09",
@@ -162576,7 +162576,7 @@
     {
       "id": "d4168d54-0210-48d2-b189-a56a889e5800",
       "date": "2026-08-29",
-      "title": "Long Run",
+      "title": "周六稳定长跑",
       "type": "long",
       "distanceKm": 20.27,
       "duration": "1:52:19",
@@ -164511,7 +164511,7 @@
     {
       "id": "9dcae2c4-1f3f-4f8f-91f6-c218633d5af1",
       "date": "2026-08-26",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 9.2,
       "duration": "1:06:27",
@@ -166446,7 +166446,7 @@
     {
       "id": "938d040b-b5b0-43e5-a31c-1e9d98c1535b",
       "date": "2026-08-26",
-      "title": "Race-like Run",
+      "title": "3 x 3km M 配速",
       "type": "race_like",
       "distanceKm": 15.62,
       "duration": "1:23:25",
@@ -168381,7 +168381,7 @@
     {
       "id": "dbe2df08-500e-4092-8b79-45d112d7dbb6",
       "date": "2026-08-25",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 8.2,
       "duration": "44:24",
@@ -170316,7 +170316,7 @@
     {
       "id": "43164e4c-f09c-4bd2-b396-f51ed9be7f00",
       "date": "2026-08-23",
-      "title": "Easy Run",
+      "title": "长跑后恢复跑",
       "type": "easy",
       "distanceKm": 6.14,
       "duration": "35:14",
@@ -174186,7 +174186,7 @@
     {
       "id": "2681c3d8-1b6e-4838-86b0-c46e82263fbe",
       "date": "2026-08-22",
-      "title": "晨间跑步",
+      "title": "周六稳定长跑",
       "type": "long",
       "distanceKm": 22.46,
       "duration": "1:59:02",
@@ -176121,7 +176121,7 @@
     {
       "id": "f8eb1bf0-d097-455f-8735-71be203b4565",
       "date": "2026-08-21",
-      "title": "Easy Run",
+      "title": "稳定有氧跑",
       "type": "easy",
       "distanceKm": 12.6,
       "duration": "1:08:59",
@@ -178056,7 +178056,7 @@
     {
       "id": "a26b20db-38b2-4689-95dc-49e99378163e",
       "date": "2026-08-20",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 6.52,
       "duration": "40:23",
@@ -179991,7 +179991,7 @@
     {
       "id": "ea0b28e9-02ed-4da7-a501-4d70c6cd7fe6",
       "date": "2026-08-19",
-      "title": "Long Run",
+      "title": "2 x 5km M 配速",
       "type": "long",
       "distanceKm": 16.05,
       "duration": "1:22:02",
@@ -181926,7 +181926,7 @@
     {
       "id": "af003f49-e8ab-4072-8a03-9e0b420bb9a0",
       "date": "2026-08-18",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 12.55,
       "duration": "1:09:37",
@@ -183861,7 +183861,7 @@
     {
       "id": "e341483f-a4c9-40c3-b243-df3e70f5560d",
       "date": "2026-08-16",
-      "title": "Tempo Run",
+      "title": "3 x 8 分钟阈值跑",
       "type": "tempo",
       "distanceKm": 9.05,
       "duration": "52:00",
@@ -185796,7 +185796,7 @@
     {
       "id": "08373ece-8763-421d-af60-dddfd3dad5bb",
       "date": "2026-08-15",
-      "title": "Long Run",
+      "title": "周六稳定长跑",
       "type": "long",
       "distanceKm": 21.12,
       "duration": "1:50:26",
@@ -187731,7 +187731,7 @@
     {
       "id": "e59e8082-f51f-40a6-895a-f442aed6ea26",
       "date": "2026-08-13",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 5.44,
       "duration": "34:35",
@@ -189666,7 +189666,7 @@
     {
       "id": "7233ce17-55f4-44cf-ba1e-21b4368fbe8d",
       "date": "2026-08-11",
-      "title": "Race-like Run",
+      "title": "3 x 3km M 配速",
       "type": "race_like",
       "distanceKm": 11.42,
       "duration": "1:00:55",
@@ -191601,7 +191601,7 @@
     {
       "id": "a0ed4b4c-3437-4000-9d94-30cda33f6c01",
       "date": "2026-08-11",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 8.83,
       "duration": "48:45",
@@ -195471,7 +195471,7 @@
     {
       "id": "84e3916c-2f6a-4f81-8289-11e686e7f433",
       "date": "2026-08-08",
-      "title": "Long Run",
+      "title": "稳定长跑",
       "type": "long",
       "distanceKm": 16.73,
       "duration": "1:32:14",
@@ -199341,7 +199341,7 @@
     {
       "id": "845e49c2-7e80-455b-a04d-dd668a81dc40",
       "date": "2026-08-07",
-      "title": "Easy Run",
+      "title": "轻松有氧跑",
       "type": "easy",
       "distanceKm": 11.24,
       "duration": "1:05:49",
@@ -203211,7 +203211,7 @@
     {
       "id": "f56ddc22-50b9-4fd9-8200-73a18d18d3c8",
       "date": "2026-08-06",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 6.08,
       "duration": "40:48",
@@ -207081,7 +207081,7 @@
     {
       "id": "7a382fef-a41d-46ec-9328-14aed9022893",
       "date": "2026-08-05",
-      "title": "Race-like Run",
+      "title": "3 x 2km 马拉松配速",
       "type": "race_like",
       "distanceKm": 12.21,
       "duration": "1:08:32",
@@ -209016,7 +209016,7 @@
     {
       "id": "49c6be2a-d20a-4f34-94b8-130ab11b24f8",
       "date": "2026-08-04",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 9.96,
       "duration": "1:00:18",
@@ -210951,7 +210951,7 @@
     {
       "id": "e37c8a14-c890-4e25-b291-56fc0616aa1c",
       "date": "2026-08-02",
-      "title": "Easy Run",
+      "title": "恢复有氧跑",
       "type": "easy",
       "distanceKm": 3.01,
       "duration": "19:10",
@@ -212886,7 +212886,7 @@
     {
       "id": "13e3dfe3-1360-4ddb-8e29-b68da36f1ace",
       "date": "2026-08-01",
-      "title": "Long Run",
+      "title": "稳定长跑",
       "type": "long",
       "distanceKm": 16.61,
       "duration": "1:42:17",
@@ -216756,7 +216756,7 @@
     {
       "id": "7407ee35-75d6-4928-9558-0069a88a09df",
       "date": "2026-07-31",
-      "title": "Tempo Run",
+      "title": "2 x 12 分钟阈值跑",
       "type": "tempo",
       "distanceKm": 9.19,
       "duration": "51:48",
@@ -220626,7 +220626,7 @@
     {
       "id": "7ded1583-5388-4f19-99fe-92160a446d29",
       "date": "2026-07-30",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 9.06,
       "duration": "59:53",
@@ -224496,7 +224496,7 @@
     {
       "id": "f20ba6aa-9a8f-4557-ad3a-2886291207be",
       "date": "2026-07-29",
-      "title": "Easy Run",
+      "title": "5 x 1km 间歇",
       "type": "easy",
       "distanceKm": 11.2,
       "duration": "1:02:53",
@@ -228366,7 +228366,7 @@
     {
       "id": "6114d9a6-ebff-42f8-9847-d984ea9c0aaa",
       "date": "2026-07-29",
-      "title": "晨间跑步",
+      "title": "卢湾闭馆导致的轻松跑",
       "type": "easy",
       "distanceKm": 5.62,
       "duration": "35:24",
@@ -232236,7 +232236,7 @@
     {
       "id": "f6e4aab0-b6e0-4f4e-93a3-11baf3f330dc",
       "date": "2026-07-28",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 8.53,
       "duration": "45:20",
@@ -234171,7 +234171,7 @@
     {
       "id": "2df98fdb-ea4e-49fb-974a-8f3b877c64ba",
       "date": "2026-07-27",
-      "title": "Tempo Run",
+      "title": "渐加速跑",
       "type": "tempo",
       "distanceKm": 5.06,
       "duration": "25:16",
@@ -236106,7 +236106,7 @@
     {
       "id": "8403ebc9-67fe-4710-b154-fa0cb3dd7120",
       "date": "2026-07-25",
-      "title": "Long Run",
+      "title": "周六保守长跑",
       "type": "long",
       "distanceKm": 17.32,
       "duration": "1:42:57",
@@ -238041,7 +238041,7 @@
     {
       "id": "3bfc9db3-6556-423e-8960-86d231725880",
       "date": "2026-07-24",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 9.26,
       "duration": "1:04:15",
@@ -239976,7 +239976,7 @@
     {
       "id": "7cab7890-4f65-4b86-9541-3838c015656a",
       "date": "2026-07-22",
-      "title": "Easy Run",
+      "title": "短恢复跑",
       "type": "easy",
       "distanceKm": 5.71,
       "duration": "37:16",
@@ -241911,7 +241911,7 @@
     {
       "id": "ca0526d6-8455-465f-8481-d918f2960c00",
       "date": "2026-07-21",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 6.39,
       "duration": "40:41",
@@ -243846,7 +243846,7 @@
     {
       "id": "38f6c73a-446c-4ba7-8f9d-2f4e282316e2",
       "date": "2026-07-19",
-      "title": "Long Run",
+      "title": "分段轻松长跑",
       "type": "long",
       "distanceKm": 13.32,
       "duration": "1:19:59",
@@ -247716,7 +247716,7 @@
     {
       "id": "c7ab1abf-fef1-4afb-86f6-4ad0b2d4dc43",
       "date": "2026-07-18",
-      "title": "晨间跑步",
+      "title": "分段有氧跑",
       "type": "easy",
       "distanceKm": 11.17,
       "duration": "1:01:10",
@@ -257391,7 +257391,7 @@
     {
       "id": "6111cc10-dcc9-40ab-902c-8b528dc83f31",
       "date": "2026-07-16",
-      "title": "Easy Run",
+      "title": "10 x 1 分钟控制变速",
       "type": "easy",
       "distanceKm": 10.49,
       "duration": "1:04:21",
@@ -261261,7 +261261,7 @@
     {
       "id": "0c757ac0-c7b0-423a-bd78-20d3474c9fba",
       "date": "2026-07-14",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 10.06,
       "duration": "1:04:50",
@@ -267066,7 +267066,7 @@
     {
       "id": "ac5f5bcb-e949-40d3-a451-51ef94c77009",
       "date": "2026-07-14",
-      "title": "Easy Run",
+      "title": "低成本恢复跑",
       "type": "easy",
       "distanceKm": 9.68,
       "duration": "1:01:53",
@@ -269001,7 +269001,7 @@
     {
       "id": "bb9afe07-e279-445c-8489-e9a4970ee3cf",
       "date": "2026-07-12",
-      "title": "Long Run",
+      "title": "保守长跑",
       "type": "long",
       "distanceKm": 13.43,
       "duration": "1:10:09",
@@ -270936,7 +270936,7 @@
     {
       "id": "b8951e97-24fb-4b9a-a7c9-dca8fbc5ae78",
       "date": "2026-07-11",
-      "title": "Easy Run",
+      "title": "稳态有氧跑",
       "type": "easy",
       "distanceKm": 10.03,
       "duration": "53:37",
@@ -272871,7 +272871,7 @@
     {
       "id": "ee026d62-637a-43eb-8ad8-ae0ca4a420e7",
       "date": "2026-07-10",
-      "title": "Easy Run",
+      "title": "轻松有氧跑",
       "type": "easy",
       "distanceKm": 9.51,
       "duration": "54:29",
@@ -276741,7 +276741,7 @@
     {
       "id": "e9956d2a-674b-40c6-878e-4be096f33538",
       "date": "2026-07-09",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 2.88,
       "duration": "20:13",
@@ -284481,7 +284481,7 @@
     {
       "id": "0b4d7575-3a8c-45dd-93ed-42c97158d5fd",
       "date": "2026-07-07",
-      "title": "Interval Session",
+      "title": "5 x 800m 间歇",
       "type": "interval",
       "distanceKm": 9.49,
       "duration": "59:56",
@@ -286416,7 +286416,7 @@
     {
       "id": "7097f376-c317-496b-a72d-63e085c80056",
       "date": "2026-07-06",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 10.82,
       "duration": "1:04:00",
@@ -292221,7 +292221,7 @@
     {
       "id": "af510409-22ab-4de2-ad5f-8c1bbb1ee537",
       "date": "2026-07-03",
-      "title": "Easy Run",
+      "title": "3 x 8 分钟阈值跑",
       "type": "easy",
       "distanceKm": 9.66,
       "duration": "53:49",
@@ -296091,7 +296091,7 @@
     {
       "id": "9f0b7d6a-85e1-4418-845f-0491c716371f",
       "date": "2026-07-02",
-      "title": "Easy Run",
+      "title": "3.3 km",
       "type": "easy",
       "distanceKm": 3.29,
       "duration": "19:04",
@@ -299961,7 +299961,7 @@
     {
       "id": "7d0eb9ce-cf9c-4b8f-ae83-bec82bef4885",
       "date": "2026-07-01",
-      "title": "Interval Session",
+      "title": "6 x 800m 间歇",
       "type": "interval",
       "distanceKm": 11.66,
       "duration": "1:05:09",
@@ -301896,7 +301896,7 @@
     {
       "id": "cb262d4e-b2ac-4654-b6a6-205bdc663a65",
       "date": "2026-06-28",
-      "title": "Long Run",
+      "title": "保守长跑",
       "type": "long",
       "distanceKm": 18.21,
       "duration": "1:35:04",
@@ -303831,7 +303831,7 @@
     {
       "id": "2ce2f269-d1e5-499c-a914-033141cbb923",
       "date": "2026-06-27",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 5.64,
       "duration": "47:09",
@@ -305766,7 +305766,7 @@
     {
       "id": "22e04e95-f8d1-425c-a974-e90abaa211c1",
       "date": "2026-06-26",
-      "title": "Tempo Run",
+      "title": "9.4 km",
       "type": "tempo",
       "distanceKm": 9.36,
       "duration": "52:06",
@@ -309636,7 +309636,7 @@
     {
       "id": "29231a7b-973c-4349-a263-e02d7151ba43",
       "date": "2026-06-25",
-      "title": "Race-like Run",
+      "title": "0.8 km",
       "type": "race_like",
       "distanceKm": 0.84,
       "duration": "3:18",
@@ -311235,7 +311235,7 @@
     {
       "id": "e4b11cc9-0f35-4656-a69e-a135f3e896ea",
       "date": "2026-06-25",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 8.33,
       "duration": "1:10:00",
@@ -313170,7 +313170,7 @@
     {
       "id": "598c345b-bdee-4e9c-9ddd-1b64df6ad6a5",
       "date": "2026-06-24",
-      "title": "Interval Session",
+      "title": "5 x 800m 间歇",
       "type": "interval",
       "distanceKm": 9.1,
       "duration": "57:17",
@@ -315105,7 +315105,7 @@
     {
       "id": "c071edd2-3699-42cf-86aa-df1bbdb4976a",
       "date": "2026-06-23",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 6.72,
       "duration": "45:34",
@@ -318975,7 +318975,7 @@
     {
       "id": "f3d1e04c-9927-45ab-b581-8a6266253822",
       "date": "2026-06-21",
-      "title": "Long Run",
+      "title": "稳定长跑",
       "type": "long",
       "distanceKm": 24.06,
       "duration": "2:13:33",
@@ -320910,7 +320910,7 @@
     {
       "id": "4da66a56-3e6e-4674-919e-300bef8e8a2b",
       "date": "2026-06-20",
-      "title": "Easy Run",
+      "title": "稳定有氧跑",
       "type": "easy",
       "distanceKm": 16.35,
       "duration": "1:22:42",
@@ -322845,7 +322845,7 @@
     {
       "id": "485fc9c5-66c6-4e52-96ad-4b8dbff9a63a",
       "date": "2026-06-19",
-      "title": "Easy Run",
+      "title": "轻松有氧跑",
       "type": "easy",
       "distanceKm": 9.83,
       "duration": "50:08",
@@ -324780,7 +324780,7 @@
     {
       "id": "582095cb-b6dd-454c-b663-fea24a30a7c5",
       "date": "2026-06-17",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 7.56,
       "duration": "49:57",
@@ -326715,7 +326715,7 @@
     {
       "id": "f2b24330-2068-4605-8380-6ebccae490ff",
       "date": "2026-06-16",
-      "title": "Easy Run",
+      "title": "12.0 km",
       "type": "easy",
       "distanceKm": 12.03,
       "duration": "1:26:45",
@@ -328650,7 +328650,7 @@
     {
       "id": "5f69a983-934f-4c2c-a4fe-107b3361a952",
       "date": "2026-06-16",
-      "title": "Interval Session",
+      "title": "6 x 800m 间歇",
       "type": "interval",
       "distanceKm": 10.77,
       "duration": "1:04:21",
@@ -330585,7 +330585,7 @@
     {
       "id": "322c7a3f-129f-4fef-8464-129afb55fa46",
       "date": "2026-06-15",
-      "title": "Easy Run",
+      "title": "8.9 km",
       "type": "easy",
       "distanceKm": 8.93,
       "duration": "53:57",
@@ -332520,7 +332520,7 @@
     {
       "id": "2e80d8e7-d80b-408f-941e-130d6fade9f8",
       "date": "2026-06-14",
-      "title": "Long Run",
+      "title": "稳定长跑",
       "type": "long",
       "distanceKm": 20.7,
       "duration": "1:45:04",
@@ -334455,7 +334455,7 @@
     {
       "id": "e578af6f-d098-4aa6-8fff-7a30e705e768",
       "date": "2026-06-13",
-      "title": "Easy Run",
+      "title": "稳定有氧跑",
       "type": "easy",
       "distanceKm": 11.2,
       "duration": "1:00:07",
@@ -336390,7 +336390,7 @@
     {
       "id": "afa8acfc-1399-491b-a615-7601fde1eef1",
       "date": "2026-06-12",
-      "title": "Easy Run",
+      "title": "轻松有氧跑",
       "type": "easy",
       "distanceKm": 9.9,
       "duration": "1:05:58",
@@ -338325,7 +338325,7 @@
     {
       "id": "e7a75cb3-9005-4a28-8d78-62bfdde3ec93",
       "date": "2026-06-11",
-      "title": "Tempo Run",
+      "title": "3 x 10 分钟阈值跑",
       "type": "tempo",
       "distanceKm": 13.32,
       "duration": "1:15:11",
@@ -340260,7 +340260,7 @@
     {
       "id": "c7585d92-cf99-4f1e-81dd-0419458ee233",
       "date": "2026-06-10",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 8.07,
       "duration": "54:02",
@@ -346065,7 +346065,7 @@
     {
       "id": "14861edf-dad4-4ea6-a97d-28fe01e07686",
       "date": "2026-06-09",
-      "title": "Easy Run",
+      "title": "3.4 km",
       "type": "easy",
       "distanceKm": 3.36,
       "duration": "20:23",
@@ -348000,7 +348000,7 @@
     {
       "id": "d3da3e58-dc36-43dc-be99-2e69d909abbc",
       "date": "2026-06-09",
-      "title": "Interval Session",
+      "title": "6.8 km",
       "type": "interval",
       "distanceKm": 6.85,
       "duration": "34:46",
@@ -349935,7 +349935,7 @@
     {
       "id": "85ee03f3-6548-49c0-97e3-eec8af4e38a3",
       "date": "2026-06-09",
-      "title": "Easy Run",
+      "title": "2.5 km",
       "type": "easy",
       "distanceKm": 2.48,
       "duration": "14:21",
@@ -351870,7 +351870,7 @@
     {
       "id": "81e0b589-2d33-44f0-beca-2c681abc4700",
       "date": "2026-06-09",
-      "title": "Interval Session",
+      "title": "5 x 1km 间歇",
       "type": "interval",
       "distanceKm": 12.13,
       "duration": "1:05:04",
@@ -353805,7 +353805,7 @@
     {
       "id": "99966ba8-9bbd-4f88-8355-5cba336f7b65",
       "date": "2026-06-07",
-      "title": "Long Run",
+      "title": "稳定长跑",
       "type": "long",
       "distanceKm": 21.11,
       "duration": "1:50:39",
@@ -355740,7 +355740,7 @@
     {
       "id": "c3a1d550-0e4a-4cd4-a78e-38939ccfd17f",
       "date": "2026-06-06",
-      "title": "Easy Run",
+      "title": "轻松有氧跑",
       "type": "easy",
       "distanceKm": 10.18,
       "duration": "49:41",
@@ -357675,7 +357675,7 @@
     {
       "id": "004e7ff7-8668-4cd6-b622-c0da4d2b9473",
       "date": "2026-06-05",
-      "title": "Tempo Run",
+      "title": "2 x 12 分钟阈值跑",
       "type": "tempo",
       "distanceKm": 11.16,
       "duration": "54:58",
@@ -359610,7 +359610,7 @@
     {
       "id": "6033c806-d79e-449e-a60a-4e92bc04be00",
       "date": "2026-06-04",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 5.94,
       "duration": "37:49",
@@ -361545,7 +361545,7 @@
     {
       "id": "fb455a53-e341-443e-8d72-8012d6a3c083",
       "date": "2026-06-03",
-      "title": "Interval Session",
+      "title": "6 x 800m 间歇",
       "type": "interval",
       "distanceKm": 9.94,
       "duration": "56:05",
@@ -363480,7 +363480,7 @@
     {
       "id": "8111b9e6-bde2-4507-aa8f-0b56e1451a3c",
       "date": "2026-06-02",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 12.5,
       "duration": "1:18:17",
@@ -365415,7 +365415,7 @@
     {
       "id": "efaef178-8c54-4dd1-800c-2d723c2df3a6",
       "date": "2026-05-31",
-      "title": "Long Run",
+      "title": "稳定长跑",
       "type": "long",
       "distanceKm": 19.16,
       "duration": "1:47:14",
@@ -367350,7 +367350,7 @@
     {
       "id": "f78b8027-2b63-4a9e-b8b3-35a1ff9eac92",
       "date": "2026-05-30",
-      "title": "Easy Run",
+      "title": "有氧跑",
       "type": "easy",
       "distanceKm": 14.75,
       "duration": "1:14:25",
@@ -369285,7 +369285,7 @@
     {
       "id": "6668624a-ff9e-435d-887e-a6697afbb156",
       "date": "2026-05-28",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 5.74,
       "duration": "40:29",
@@ -371220,7 +371220,7 @@
     {
       "id": "1b1c1a11-ce71-44fb-90b7-891e02f378be",
       "date": "2026-05-27",
-      "title": "Interval Session",
+      "title": "6 x 600m 间歇",
       "type": "interval",
       "distanceKm": 10.45,
       "duration": "1:05:28",
@@ -373155,7 +373155,7 @@
     {
       "id": "4a0c8122-0686-49fb-a69d-1c1660be41f9",
       "date": "2026-05-26",
-      "title": "傍晚跑步",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 11.28,
       "duration": "1:06:24",
@@ -375090,7 +375090,7 @@
     {
       "id": "e40f76a0-6163-4e70-b808-46cc43293763",
       "date": "2026-05-26",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 11.69,
       "duration": "1:15:57",
@@ -377025,7 +377025,7 @@
     {
       "id": "f4cafd54-1248-44a1-98e4-4f1ab47730c7",
       "date": "2026-05-26",
-      "title": "Evening Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 11.69,
       "duration": "1:15:57",
@@ -378960,7 +378960,7 @@
     {
       "id": "f4b5a606-4fce-47f6-8102-72dd088568f2",
       "date": "2026-05-24",
-      "title": "Long Run",
+      "title": "轻松长跑",
       "type": "long",
       "distanceKm": 19.33,
       "duration": "1:32:02",
@@ -380895,7 +380895,7 @@
     {
       "id": "3d8c2c55-ebe1-432c-9881-d8fe1e61151c",
       "date": "2026-05-23",
-      "title": "Easy Run",
+      "title": "有氧跑",
       "type": "easy",
       "distanceKm": 10.73,
       "duration": "55:04",
@@ -382830,7 +382830,7 @@
     {
       "id": "a0239600-f6bb-4a76-aef7-0f332a53edaa",
       "date": "2026-05-21",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 5.43,
       "duration": "35:04",
@@ -384765,7 +384765,7 @@
     {
       "id": "866001bb-e0c7-416a-ae93-b60261a5bfbd",
       "date": "2026-05-20",
-      "title": "Interval Session",
+      "title": "8 x 200m 速度唤醒",
       "type": "interval",
       "distanceKm": 9.52,
       "duration": "1:03:04",
@@ -402180,7 +402180,7 @@
     {
       "id": "04e0f21b-99f7-434c-945c-2c8e691b5f24",
       "date": "2026-05-13",
-      "title": "Easy Run",
+      "title": "测试性恢复跑",
       "type": "easy",
       "distanceKm": 6.12,
       "duration": "38:28",
@@ -406050,7 +406050,7 @@
     {
       "id": "68d9c8bd-7f78-4c13-a265-f8f0722fd80b",
       "date": "2026-05-09",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 6.7,
       "duration": "40:03",
@@ -415725,7 +415725,7 @@
     {
       "id": "b951e039-99f9-49ed-8ed0-a1a8b4476813",
       "date": "2026-05-04",
-      "title": "Race-like Run",
+      "title": "4.4 km",
       "type": "race_like",
       "distanceKm": 4.45,
       "duration": "17:14",
@@ -419595,7 +419595,7 @@
     {
       "id": "070fb5d8-ae79-4547-a90f-6bd0c5fba01a",
       "date": "2026-05-03",
-      "title": "Trail Run",
+      "title": "惠山一支花",
       "type": "trail",
       "distanceKm": 17.7,
       "duration": "2:58:26",
@@ -421530,7 +421530,7 @@
     {
       "id": "6a76a2e8-aee9-419a-bbb8-1257cd7d3057",
       "date": "2026-05-02",
-      "title": "晨间跑步",
+      "title": "轻松有氧跑",
       "type": "trail",
       "distanceKm": 3.62,
       "duration": "43:59",
@@ -425400,7 +425400,7 @@
     {
       "id": "f93e3321-3719-45ab-aa23-440af89371cf",
       "date": "2026-05-01",
-      "title": "Easy Run",
+      "title": "恢复跑",
       "type": "easy",
       "distanceKm": 6.99,
       "duration": "45:08",
@@ -427335,7 +427335,7 @@
     {
       "id": "fbe0d05b-bdf2-4939-ad4b-52574e629bd6",
       "date": "2026-04-30",
-      "title": "Interval Session",
+      "title": "5 x 1km 间歇",
       "type": "interval",
       "distanceKm": 11.76,
       "duration": "1:00:54",
@@ -429270,7 +429270,7 @@
     {
       "id": "ea692281-ce8f-494d-8d7e-2d283a1b76e3",
       "date": "2026-04-28",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 10.25,
       "duration": "58:19",
@@ -431205,7 +431205,7 @@
     {
       "id": "6c3fc19c-b3dd-43d8-ad25-461a76292c7d",
       "date": "2026-04-26",
-      "title": "Long Run",
+      "title": "周日长跑",
       "type": "long",
       "distanceKm": 17.95,
       "duration": "1:25:08",
@@ -435075,7 +435075,7 @@
     {
       "id": "bb6d458f-2744-4c3f-a049-c5097791375a",
       "date": "2026-04-25",
-      "title": "Interval Session",
+      "title": "1km 间歇",
       "type": "interval",
       "distanceKm": 9.98,
       "duration": "52:34",
@@ -437010,7 +437010,7 @@
     {
       "id": "6fac89ef-86c7-4802-9775-fe071e1a7e49",
       "date": "2026-04-24",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 11.16,
       "duration": "1:00:53",
@@ -440880,7 +440880,7 @@
     {
       "id": "5564467c-a7b8-427a-a06a-d419d3e96fc0",
       "date": "2026-04-23",
-      "title": "Easy Run",
+      "title": "轻松跑加短加速",
       "type": "easy",
       "distanceKm": 6.6,
       "duration": "43:30",
@@ -446685,7 +446685,7 @@
     {
       "id": "9cb8f06a-b7d0-4ab9-8270-65c851bedefc",
       "date": "2026-04-21",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 12.73,
       "duration": "1:10:15",
@@ -452649,7 +452649,7 @@
     {
       "id": "2ffc4d1c-f684-4dc6-a524-3e7105f16fda",
       "date": "2026-04-17",
-      "title": "Easy Run",
+      "title": "轻松跑",
       "type": "easy",
       "distanceKm": 7.73,
       "duration": "46:08",
@@ -454584,7 +454584,7 @@
     {
       "id": "f2aebc0e-7ca7-4f8c-8756-45565c3acc7c",
       "date": "2026-04-16",
-      "title": "Easy Run",
+      "title": "1km间歇（速度激活）",
       "type": "easy",
       "distanceKm": 8.54,
       "duration": "46:53",
@@ -456519,7 +456519,7 @@
     {
       "id": "613b12c7-c0ca-49f1-ac13-2b17c990539f",
       "date": "2026-04-15",
-      "title": "Tempo Run",
+      "title": "恢复慢跑",
       "type": "tempo",
       "distanceKm": 8.92,
       "duration": "40:45",

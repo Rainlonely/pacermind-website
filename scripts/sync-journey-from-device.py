@@ -45,6 +45,10 @@ class WorkoutRow:
     override_type: str | None
     elevation_gain: float
     streams_json: str | None
+    planned_title: str | None = None
+    event_name: str | None = None
+    custom_title: str | None = None
+    sport: str | None = None
 
 
 def run(command: list[str], *, quiet: bool = False) -> None:
@@ -94,17 +98,36 @@ def uuid_from_blob(value: bytes | None, fallback: str) -> str:
     return fallback
 
 
+def linked_title(blob: bytes | None, key: str) -> str | None:
+    """Read only the title from Swift's optional JSON-encoded workout link."""
+    if not blob:
+        return None
+    try:
+        link = json.loads(blob)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    value = link.get(key) if isinstance(link, dict) else None
+    return value if isinstance(value, str) else None
+
+
 def fetch_rows(store_path: Path, year: int, tz: ZoneInfo) -> list[WorkoutRow]:
     conn = sqlite3.connect(f"file:{store_path}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     try:
+        columns = {r["name"] for r in conn.execute("PRAGMA table_info(ZWORKOUTENTITY)")}
+        # Older app stores do not have every field. Keep the original name for classification.
+        optional = ", ".join(
+            field if field in columns else f"NULL AS {field}"
+            for field in ("ZCUSTOMTITLE", "ZLINKEDPLANDATA", "ZLINKEDEVENTDATA", "ZPROVIDERSPORTTYPE")
+        )
         rows = conn.execute(
-            """
+            f"""
             SELECT
                 Z_PK,
                 ZID,
                 ZDATE,
                 ZNAME,
+                {optional},
                 ZDISTANCE,
                 ZDURATION,
                 ZAVGPACE,
@@ -134,6 +157,10 @@ def fetch_rows(store_path: Path, year: int, tz: ZoneInfo) -> list[WorkoutRow]:
                 workout_id=uuid_from_blob(row["ZID"], f"workout-{pk}"),
                 date=date,
                 name=row["ZNAME"],
+                planned_title=linked_title(row["ZLINKEDPLANDATA"], "plannedTitle"),
+                event_name=linked_title(row["ZLINKEDEVENTDATA"], "eventName"),
+                custom_title=row["ZCUSTOMTITLE"],
+                sport=row["ZPROVIDERSPORTTYPE"],
                 distance_km=float(row["ZDISTANCE"] or 0),
                 duration_sec=int(row["ZDURATION"] or 0),
                 avg_pace_min_km=float(row["ZAVGPACE"] or 0),
@@ -286,6 +313,29 @@ def classify_type(row: WorkoutRow) -> str:
     return "easy"
 
 
+def note_title(row: WorkoutRow) -> str:
+    """Match Workout.displayName in the iOS Journey, independently of training type."""
+    sport = "_".join((row.sport or "").lower().split())
+    running = sport in {
+        "", "run", "running", "trailrun", "virtualrun", "treadmill", "indoor_run",
+        "trail_run", "track_run", "virtual_run", "street_running", "track_running",
+        "trail_running", "treadmill_running", "ultra_run", "obstacle_run", "indoor_track",
+    }
+    titles = (row.custom_title, row.name)
+    if running:
+        titles = (row.planned_title, row.event_name, *titles)
+    for title in titles:
+        if title and title.strip():
+            return title.strip()
+    if running and row.source not in {"strava", "coros", "garmin"}:
+        return f"{row.distance_km:.1f} km"
+    if sport in {"walk", "walking"}:
+        return "户外步行"
+    if sport in {"hike", "hiking"}:
+        return "徒步"
+    return "未命名活动"
+
+
 def title_for_type(workout_type: str) -> str:
     titles = {
         "trail": "Trail Run",
@@ -311,7 +361,7 @@ def build_journey(rows: list[WorkoutRow], *, year: int, city: str, max_points: i
             {
                 "id": row.workout_id,
                 "date": row.date.date().isoformat(),
-                "title": row.name or title_for_type(workout_type),
+                "title": note_title(row) if row.note else row.name or title_for_type(workout_type),
                 "type": workout_type,
                 "distanceKm": round(row.distance_km, 2),
                 "duration": format_duration(row.duration_sec),

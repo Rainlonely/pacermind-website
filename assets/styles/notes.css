@@ -84,8 +84,7 @@ body[data-page="notes"] {
   letter-spacing: -.025em;
   text-wrap: pretty;
 }
-.note-entry p { margin: 0; font-size: 17px; line-height: 1.85 }
-.note-original { white-space: pre-wrap }
+.note-entry p { margin: 0; font-size: 17px; line-height: 1.85; white-space: pre-wrap }
 .run-note .note-meta { flex-direction: column; align-items: start; gap: 4px }
 .run-note details { min-width: 0; margin: 0; padding: 0; border: 0 }
 .run-note summary {

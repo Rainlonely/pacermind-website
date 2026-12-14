@@ -2,8 +2,55 @@
 import ast
 import json
 from pathlib import Path
+import runpy
+import sqlite3
 import tempfile
 import unittest
+from zoneinfo import ZoneInfo
+
+
+class JourneyTitles(unittest.TestCase):
+    def test_export_uses_ios_titles_and_preserves_note_and_classification(self):
+        sync = runpy.run_path(str(Path(__file__).parents[1] / 'sync-journey-from-device.py'))
+        tz = ZoneInfo('Asia/Shanghai')
+        streams = json.dumps({'coordinates': [{'latitude': 31, 'longitude': 121},
+                                              {'latitude': 31.1, 'longitude': 121.1}]})
+        note = '天有点冷。\n还是出门了。'
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'workouts.sqlite'
+            db = sqlite3.connect(path)
+            db.execute("""CREATE TABLE ZWORKOUTENTITY (
+                Z_PK INTEGER PRIMARY KEY, ZID, ZDATE DEFAULT 790000000, ZNAME, ZDISTANCE DEFAULT 9.28,
+                ZDURATION DEFAULT 2896, ZAVGPACE, ZSOURCERAW DEFAULT 'healthKit', ZWORKOUTNOTE,
+                ZUSEROVERRIDEWORKOUTTYPERAW DEFAULT 'easy', ZELEVATIONGAIN, ZSTREAMSDATA)""")
+            db.execute("INSERT INTO ZWORKOUTENTITY(ZWORKOUTNOTE,ZSTREAMSDATA) VALUES (?,?)", (note, streams))
+            db.commit()
+
+            def exported():
+                rows = sync['fetch_rows'](path, 2026, tz)
+                journey = sync['build_journey'](rows, year=2026, city='Shanghai', max_points=10, tz=tz)
+                return journey['runs'][0]
+
+            self.assertEqual(exported()['title'], '9.3 km')
+            for field in ['ZLINKEDPLANDATA','ZLINKEDEVENTDATA','ZCUSTOMTITLE','ZPROVIDERSPORTTYPE']:
+                db.execute(f'ALTER TABLE ZWORKOUTENTITY ADD COLUMN {field}')
+            plan = json.dumps({'plannedTitle': '  周四出门跑一圈  ', 'planId': 'private'}).encode()
+            race = json.dumps({'eventName': '周末比赛'}).encode()
+            for link, event, custom, sport, title in [
+                (plan, race, '跑步去', 'Run', '周四出门跑一圈'),
+                (b'bad', race, '跑步去', None, '周末比赛'),
+                (b'{}', b'null', ' 跑步去 ', None, '跑步去'),
+                (None, None, '  ', None, '原始名称'),
+                (plan, race, '散步去', 'walking', '散步去'),
+            ]:
+                db.execute("""UPDATE ZWORKOUTENTITY SET ZNAME='原始名称',
+                    ZLINKEDPLANDATA=?, ZLINKEDEVENTDATA=?, ZCUSTOMTITLE=?, ZPROVIDERSPORTTYPE=?""",
+                    (link, event, custom, sport))
+                db.commit()
+                run = exported()
+                self.assertEqual((run['title'], run['note'], run['type']), (title, note, 'easy'))
+                self.assertNotIn('private', json.dumps(run))
+            db.close()
 
 class CalendarAssets(unittest.TestCase):
     def test_months_preserve_notes_bound_geometry_and_stay_stable(self):

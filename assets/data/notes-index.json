@@ -1,5 +1,211 @@
 {
-  "version": 1,
-  "running": {"source": "assets/data/journey-summary.json", "status": "published", "language": "original", "limit": 10},
-  "development": []
+  "version": 2,
+  "running": {
+    "source": "assets/data/journey-summary.json",
+    "status": "published",
+    "language": "original",
+    "limit": 10
+  },
+  "development": [
+    {
+      "version": "3.9.2",
+      "date": "2026-12-12",
+      "status": "published"
+    },
+    {
+      "version": "3.9.1",
+      "date": "2026-12-09",
+      "status": "published"
+    },
+    {
+      "version": "3.9",
+      "date": "2026-12-02",
+      "status": "published"
+    },
+    {
+      "version": "3.8",
+      "date": "2026-11-18",
+      "status": "published"
+    },
+    {
+      "version": "3.7",
+      "date": "2026-11-13",
+      "status": "published"
+    },
+    {
+      "version": "3.6",
+      "date": "2026-11-03",
+      "status": "published"
+    },
+    {
+      "version": "3.5",
+      "date": "2026-10-28",
+      "status": "published"
+    },
+    {
+      "version": "3.4",
+      "date": "2026-10-23",
+      "status": "published"
+    },
+    {
+      "version": "3.3",
+      "date": "2026-10-19",
+      "status": "published"
+    },
+    {
+      "version": "3.2",
+      "date": "2026-10-17",
+      "status": "published"
+    },
+    {
+      "version": "3.1",
+      "date": "2026-10-14",
+      "status": "published"
+    },
+    {
+      "version": "3.0",
+      "date": "2026-10-07",
+      "status": "published"
+    },
+    {
+      "version": "2.3.9",
+      "date": "2026-09-10",
+      "status": "published"
+    },
+    {
+      "version": "2.3.8",
+      "date": "2026-09-05",
+      "status": "published"
+    },
+    {
+      "version": "2.3.7",
+      "date": "2026-08-28",
+      "status": "published"
+    },
+    {
+      "version": "2.3.6",
+      "date": "2026-08-25",
+      "status": "published"
+    },
+    {
+      "version": "2.3.5",
+      "date": "2026-08-20",
+      "status": "published"
+    },
+    {
+      "version": "2.3.4",
+      "date": "2026-08-14",
+      "status": "published"
+    },
+    {
+      "version": "2.3.3",
+      "date": "2026-08-04",
+      "status": "published"
+    },
+    {
+      "version": "2.3.2",
+      "date": "2026-07-28",
+      "status": "published"
+    },
+    {
+      "version": "2.3.1",
+      "date": "2026-07-17",
+      "status": "published"
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-07-07",
+      "status": "published"
+    },
+    {
+      "version": "2.2.0",
+      "date": "2026-06-22",
+      "status": "published"
+    },
+    {
+      "version": "2.1.1",
+      "date": "2026-06-16",
+      "status": "published"
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-06-05",
+      "status": "published"
+    },
+    {
+      "version": "2.0",
+      "date": "2026-05-28",
+      "status": "published"
+    },
+    {
+      "version": "1.5.8",
+      "date": "2026-05-20",
+      "status": "published"
+    },
+    {
+      "version": "1.5.7",
+      "date": "2026-04-30",
+      "status": "published"
+    },
+    {
+      "version": "1.5.6",
+      "date": "2026-04-09",
+      "status": "published"
+    },
+    {
+      "version": "1.5.5",
+      "date": "2026-03-18",
+      "status": "published"
+    },
+    {
+      "version": "1.5.4",
+      "date": "2026-03-12",
+      "status": "published"
+    },
+    {
+      "version": "1.5.3",
+      "date": "2026-03-08",
+      "status": "published"
+    },
+    {
+      "version": "1.5.2",
+      "date": "2026-02-20",
+      "status": "published"
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-02-05",
+      "status": "published"
+    },
+    {
+      "version": "1.3.3",
+      "date": "2026-01-27",
+      "status": "published"
+    },
+    {
+      "version": "1.3.2",
+      "date": "2026-01-06",
+      "status": "published"
+    },
+    {
+      "version": "1.3.1",
+      "date": "2025-12-27",
+      "status": "published"
+    },
+    {
+      "version": "1.3",
+      "date": "2025-12-26",
+      "status": "published"
+    },
+    {
+      "version": "1.2.1",
+      "date": "2025-12-19",
+      "status": "published"
+    },
+    {
+      "version": "1.2",
+      "date": "2025-12-14",
+      "status": "published"
+    }
+  ]
 }

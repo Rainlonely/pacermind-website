@@ -1,7 +1,7 @@
 import {nextMonday, describe, sample} from "./plan-inbox-display.mjs";
 const $ = id => document.getElementById(id);
 const api="/plan-api/v1";
-let signedIn=false, generated=null, busy=false;
+let signedIn=false, generated=null, busy=false, publicConfig=null;
 const errText={sign_in_required:"请先登录，再试一次。",account_limit:"今天的生成次数已用完，明天再来。",daily_capacity:"今天的计划生成额度已用完。手动计划编辑器仍可用。",model_unavailable:"生成服务暂时不可用，请稍后再试。",not_available:"服务暂时不可用。",not_configured:"计划服务尚未开放。",disabled:"计划服务尚未开放。",plan_needs_clarification:"这次的安排没能准确转换。请明确每天的距离或时长；间歇也请写明组间休息。",invalid_request:"请选一个周一，并检查填写的内容。",apple_login_failed:"未能完成 Apple 登录，请再试一次。",challenge_expired:"这次登录已过期，请重新开始。",auth_limit:"登录尝试过于频繁，请稍后再试。"};
 async function request(path,method="GET",body){
   const res=await fetch(api+path,{method,credentials:"same-origin",...(body===undefined?{}:{headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})});
@@ -28,6 +28,7 @@ function paint(gen){
 }
 async function generate(){
   if(busy || !$("composer").reportValidity())return;
+  if(!publicConfig?.processor){status(errText.not_configured);return;}
   if(!signedIn){showLogin();return;}
   waiting(true);paint(null);status("正在整理训练安排…");
   try{
@@ -94,5 +95,11 @@ $("signout").onclick=async()=>{
   catch(e){status(e.message);}
   finally{waiting(false);}
 };
+request("/config").then(config=>{
+  if(typeof config.processor==="string" && config.processor.trim()){
+    publicConfig=config;
+    $("processor-label").textContent="我同意将这次填写的安排发送给 "+config.processor+" 进行 AI 整理。";
+  }
+}).catch(()=>{});
 request("/session").then(()=>setSession(true)).catch(()=>{});
 

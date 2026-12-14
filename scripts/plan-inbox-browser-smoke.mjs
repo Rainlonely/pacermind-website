@@ -20,7 +20,7 @@ const server=createServer(async (req,res)=>{
     let reply={};
     const p=path.slice("/plan-api/v1".length);
     if(p==="/session") { if(!signed)res.statusCode=401;else reply={signedIn:true}; }
-    else if(p==="/config")reply={appleClientId:"fixture",redirectURI:"https://example.invalid"};
+    else if(p==="/config")reply={appleClientId:"fixture",redirectURI:"https://example.invalid",processor:"测试模型"};
     else if(p==="/auth/challenge")reply={nonce:"fixture"};
     else if(p==="/auth/apple"){signed=true;reply={signedIn:true};}
     else if(p==="/plans/generate"){typed=JSON.parse(body).text;reply={plan:fixturePlan,workouts:[{day:2,kind:"easy",value:6000,metric:"distance",reps:1}]};}
@@ -59,7 +59,7 @@ try{
   const js=async expression=>(await call("Runtime.evaluate",{expression,returnByValue:true})).result.value;
   await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});
   await call("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/plan-inbox.html"});
-  await until(()=>js("!!document.querySelector('#composer') && !!document.querySelector('#start').value"));
+  await until(()=>js("!!document.querySelector('#composer') && !!document.querySelector('#start').value && document.querySelector('#processor-label').textContent.includes('测试模型')"));
   assert.equal(await js("document.documentElement.scrollWidth <= 390"),true);
   await js("document.querySelector('#example').click();document.querySelector('#consent').checked=true;document.querySelector('#generate').click()");
   await until(()=>js("!document.querySelector('#signin').hidden && !document.querySelector('#apple').disabled"));

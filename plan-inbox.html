@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一句话排跑步计划 · PacerMind</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/styles/plan-inbox.css">
+<script defer src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/zh_CN/appleid.auth.js"></script>
+<script defer type="module" src="assets/plan-inbox.mjs"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html">PACERMIND</a><a href="planner.html">手动计划编辑器 ↗</a></nav>
+<header><div class="kicker">TRAINING / 01</div><h1>下周，<br>你想怎么跑？</h1><p>用自己的话写下安排，预览后再决定要不要发到 PacerMind。</p></header>
+<div class="desk">
+<form id="composer">
+<label for="request">你的训练安排</label>
+<textarea id="request" name="request" maxlength="1800" rows="6" required placeholder="周一休息，周二 6 公里轻松跑……"></textarea>
+<button type="button" id="example" class="text-button">用一个例子试试</button>
+<label for="start">这一周的周一</label>
+<input id="start" type="date" required>
+<p class="fineprint">仅把这次填写的训练安排发给模型服务。请不要填写姓名、健康信息或路线。</p>
+<label class="consent"><input id="consent" type="checkbox" required> 我同意用 AI 整理这次填写的安排。</label>
+<button type="submit" id="generate">生成预览</button>
+<div id="signin" hidden><p>先用 Apple 登录。你刚写的内容会保留在这里。</p><button type="button" id="apple" class="apple"> 通过 Apple 登录</button><button type="button" id="not-now" class="text-button">暂不登录</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+</form>
+<section aria-labelledby="preview-heading" class="preview">
+<div class="kicker">WEEK PREVIEW</div><h2 id="preview-heading">计划预览</h2>
+<p id="empty">生成前，这里不会写入任何训练计划。</p>
+<ol id="days"></ol>
+<p id="notice" class="fineprint" hidden>未填写的日子按休息处理。发送会替换收件箱里上一份待导入草稿，不会改动手机上的正式计划。</p>
+<div class="actions">
+<button type="button" id="send" hidden>发送到 PacerMind</button>
+<button type="button" id="copy" class="text-button" hidden>复制 JSON</button>
+</div>
+</section>
+</div>
+<footer><a href="privacy.html">隐私政策</a><button type="button" id="signout" class="text-button" hidden>退出登录</button></footer>
+</main>
+</body>
+</html>

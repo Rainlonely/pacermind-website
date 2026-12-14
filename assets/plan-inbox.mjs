@@ -1,0 +1,98 @@
+import {nextMonday, describe, sample} from "./plan-inbox-display.mjs";
+const $ = id => document.getElementById(id);
+const api="/plan-api/v1";
+let signedIn=false, generated=null, busy=false;
+const errText={sign_in_required:"请先登录，再试一次。",account_limit:"今天的生成次数已用完，明天再来。",daily_capacity:"今天的计划生成额度已用完。手动计划编辑器仍可用。",model_unavailable:"生成服务暂时不可用，请稍后再试。",not_available:"服务暂时不可用。",not_configured:"计划服务尚未开放。",disabled:"计划服务尚未开放。",plan_needs_clarification:"这次的安排没能准确转换。请明确每天的距离或时长；间歇也请写明组间休息。",invalid_request:"请选一个周一，并检查填写的内容。",apple_login_failed:"未能完成 Apple 登录，请再试一次。",challenge_expired:"这次登录已过期，请重新开始。",auth_limit:"登录尝试过于频繁，请稍后再试。"};
+async function request(path,method="GET",body){
+  const res=await fetch(api+path,{method,credentials:"same-origin",...(body===undefined?{}:{headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})});
+  const out=await res.json().catch(()=>({error:"not_available"}));
+  if(!res.ok) {
+    if(res.status===401 && path!=="/auth/apple") setSession(false);
+    throw Error(errText[out.error]??errText.not_available);
+  }
+  return out;
+}
+function setSession(active){signedIn=active;$("signout").hidden=!active;}
+function status(label){$("status").textContent=label;}
+function waiting(flag){busy=flag;for(const id of ["generate","apple","send","signout","request","start","example","consent"]) $(id).disabled=flag;}
+function paint(gen){
+  generated=gen;$("days").replaceChildren(); $("empty").hidden=Boolean(gen); $("notice").hidden=!gen;
+  $("send").hidden=!gen;$("copy").hidden=!gen;
+  if(!gen)return;
+  for(const [i,d] of gen.plan.days.entries()){
+    const li=document.createElement("li"),date=document.createElement("time"),name=document.createElement("span");
+    date.dateTime=d.date;date.textContent=d.date.slice(5)+" · "+["周一","周二","周三","周四","周五","周六","周日"][i];
+    name.textContent=describe(d);li.append(date,name);$("days").append(li);
+  }
+  $("send").textContent="发送到 PacerMind";
+}
+async function generate(){
+  if(busy || !$("composer").reportValidity())return;
+  if(!signedIn){showLogin();return;}
+  waiting(true);paint(null);status("正在整理训练安排…");
+  try{
+    const out=await request("/plans/generate","POST",{text:$("request").value,startDate:$("start").value,shareConsent:$("consent").checked});
+    if(out.question){status(out.question);return;}
+    if(!out.plan||!Array.isArray(out.workouts))throw Error(errText.not_available);
+    paint(out);status("请确认预览符合你的原意，再发送。");
+  }catch(e){status(e.message);if(!signedIn)showLogin();}
+  finally{waiting(false);}
+}
+$("start").value=nextMonday();
+$("example").onclick=()=>{$("request").value=sample;paint(null);$("request").focus();};
+$("request").oninput=() => paint(null);
+$("start").oninput=() => paint(null);
+$("composer").onsubmit=e=>{e.preventDefault();generate();};
+$("not-now").onclick=()=>{$("signin").hidden=true;$("generate").focus();};
+let preparedSignin=null, loadingSignin=null;
+function showLogin(){
+  $("signin").hidden=false;
+  if(!loadingSignin && !preparedSignin){
+    $("apple").disabled=true;
+    loadingSignin=Promise.all([request("/config"),request("/auth/challenge","POST",{})])
+      .then(([cfg,ch])=>{
+        if(!cfg.appleClientId||!cfg.redirectURI||!window.AppleID)throw Error(errText.not_configured);
+        window.AppleID.auth.init({clientId:cfg.appleClientId,redirectURI:cfg.redirectURI,state:ch.nonce,nonce:ch.nonce,usePopup:true});
+        preparedSignin=ch.nonce;
+      })
+      .catch(e=>status(e.message))
+      .finally(()=>{loadingSignin=null;$("apple").disabled=false;});
+  }
+}
+$("apple").onclick=async()=>{
+  if(busy)return;
+  if(!preparedSignin){showLogin();return;}
+  const nonce=preparedSignin;preparedSignin=null;
+  waiting(true);status("");
+  try{
+    const a=(await window.AppleID.auth.signIn()).authorization;
+    if(!a||a.state!==nonce)throw Error(errText.apple_login_failed);
+    await request("/auth/apple","POST",{channel:"web",token:a.id_token,code:a.code,nonce});
+    setSession(true);$("signin").hidden=true;
+  }catch(e){status(e?.message??errText.apple_login_failed);}
+  finally{waiting(false);}
+  if(signedIn)generate();else showLogin();
+};
+$("send").onclick=async()=>{
+  if(!generated||busy)return;
+  waiting(true);
+  try{
+    await request("/plans/inbox","POST",{workouts:generated.workouts,startDate:generated.plan.start_date});
+    status("草稿已发送。用同一个 Apple 账号打开 PacerMind → 导入训练计划 → 云端收件箱。");
+    $("send").textContent="再次发送草稿";
+  }catch(e){status(e.message);if(!signedIn)showLogin();}
+  finally{waiting(false);}
+};
+$("copy").onclick=async()=>{
+  if(!generated)return;
+  try{await navigator.clipboard.writeText(JSON.stringify(generated.plan));status("已复制。可在 App 中手动导入。");}
+  catch{status("无法写入剪贴板，请检查浏览器权限。");}
+};
+$("signout").onclick=async()=>{
+  waiting(true);
+  try{await request("/session","DELETE");setSession(false);paint(null);status("已退出登录。");}
+  catch(e){status(e.message);}
+  finally{waiting(false);}
+};
+request("/session").then(()=>setSession(true)).catch(()=>{});
+

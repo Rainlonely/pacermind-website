@@ -8,6 +8,11 @@
   },
   "development": [
     {
+      "version": "3.9.3",
+      "date": "2026-12-14",
+      "status": "published"
+    },
+    {
       "version": "3.9.2",
       "date": "2026-12-12",
       "status": "published"

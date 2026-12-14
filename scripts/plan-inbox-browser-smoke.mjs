@@ -13,6 +13,7 @@ week[1]={date:week[1].date,workout:{title:"轻松跑",blocks:[{repeat:1,segments
 week[3]={date:week[3].date,workout:{title:"间歇跑",blocks:[{repeat:3,segments:[work(1),recovery]},{repeat:1,segments:[work(1)]}]}};
 week[6]={date:week[6].date,workout:{title:"长距离",blocks:[{repeat:1,segments:[work(18)]}]}};
 const fixturePlan={schema_version:"2.0",start_date:"2026-12-21",days:week};
+let loginBody;
 let stored=0, signed=false, typed="";
 const types={".html":"text/html",".css":"text/css",".mjs":"application/javascript"};
 const root=new URL("../",import.meta.url);
@@ -25,7 +26,7 @@ const server=createServer(async (req,res)=>{
     if(p==="/session") { if(!signed)res.statusCode=401;else reply={signedIn:true}; }
     else if(p==="/config")reply={appleClientId:"fixture",redirectURI:"https://example.invalid",processor:"测试模型"};
     else if(p==="/auth/challenge")reply={nonce:"fixture"};
-    else if(p==="/auth/apple"){signed=true;reply={signedIn:true};}
+    else if(p==="/auth/apple"){loginBody=JSON.parse(body);signed=true;reply={signedIn:true};}
     else if(p==="/plans/generate"){typed=JSON.parse(body).text;reply={plan:fixturePlan,workouts:[{day:2,kind:"easy",value:6000,metric:"distance",reps:1}]};}
     else if(p==="/plans/inbox"){stored++;reply={id:"fake"};}
     else res.statusCode=404;
@@ -35,7 +36,7 @@ const server=createServer(async (req,res)=>{
     if(!/^\/(plan-inbox\.html|assets\/[\w./-]+)$/.test(path)) throw Error();
     let data=await readFile(new URL(path.slice(1),root),"utf8");
     if(path.endsWith(".html")) data=data.replace(/<script defer src="https:\/\/appleid[^>]+><\/script>/,
-      "<script>window.AppleID={auth:{init(){},async signIn(){return {authorization:{state:'fixture',id_token:'mock',code:'mock'}}}}}</script>");
+      "<script>window.AppleID={auth:{init(config){if(config.scope!=='name')throw Error('scope')},async signIn(){return {user:{name:{firstName:' Rain ',lastName:'Family'},email:'fake@example.invalid'},authorization:{state:'fixture',id_token:'mock',code:'mock'}}}}}</script>");
     res.setHeader("Content-Type",types[path.slice(path.lastIndexOf("."))]??"text/plain");
     res.end(data);
   }catch{res.statusCode=404;res.end();}
@@ -70,6 +71,7 @@ try{
   const initial=await js("document.querySelector('#request').value");
   await js("document.querySelector('#apple').click()");
   await until(()=>js("document.querySelector('#days').textContent.includes('6 公里')"));
+  assert.deepEqual(loginBody,{channel:"web",token:"mock",code:"mock",nonce:"fixture",givenName:"Rain"});
   assert.equal(typed,initial);
   assert.equal(await js("document.querySelectorAll('#days li').length"),7);
   assert.match(await js("document.querySelector('#days').textContent"),/4 × 1 公里，组间 2 分钟/);

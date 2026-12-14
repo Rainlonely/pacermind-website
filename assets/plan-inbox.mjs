@@ -58,7 +58,7 @@ function showLogin(){
     loadingSignin=Promise.all([request("/config"),request("/auth/challenge","POST",{})])
       .then(([cfg,ch])=>{
         if(!cfg.appleClientId||!cfg.redirectURI||!window.AppleID)throw Error(errText.not_configured);
-        window.AppleID.auth.init({clientId:cfg.appleClientId,redirectURI:cfg.redirectURI,state:ch.nonce,nonce:ch.nonce,usePopup:true});
+        window.AppleID.auth.init({scope:"name",clientId:cfg.appleClientId,redirectURI:cfg.redirectURI,state:ch.nonce,nonce:ch.nonce,usePopup:true});
         preparedSignin=ch.nonce;
       })
       .catch(e=>status(e.message))
@@ -71,9 +71,10 @@ $("apple").onclick=async()=>{
   const nonce=preparedSignin;preparedSignin=null;
   waiting(true);status("");
   try{
-    const a=(await window.AppleID.auth.signIn()).authorization;
+    const {authorization:a,user}=await window.AppleID.auth.signIn();
     if(!a||a.state!==nonce)throw Error(errText.apple_login_failed);
-    await request("/auth/apple","POST",{channel:"web",token:a.id_token,code:a.code,nonce});
+    const givenName=typeof user?.name?.firstName==="string" ? user.name.firstName.trim() : "";
+    await request("/auth/apple","POST",{channel:"web",token:a.id_token,code:a.code,nonce,givenName:givenName||undefined});
     setSession(true);$("signin").hidden=true;
   }catch(e){status(e?.message??errText.apple_login_failed);}
   finally{waiting(false);}

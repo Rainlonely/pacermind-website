@@ -2,29 +2,36 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一句话排跑步计划 · PacerMind</title>
+<title>跑步计划格式转换 · PacerMind</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/styles/plan-inbox.css">
+<link rel="stylesheet" href="assets/styles/plan-inbox.css?v=transfer1">
 <script defer src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/zh_CN/appleid.auth.js"></script>
-<script defer type="module" src="assets/plan-inbox.mjs?v=20261214"></script>
+<script defer type="module" src="assets/plan-inbox.mjs?v=transfer1"></script>
 </head>
 <body>
 <main>
 <nav><a href="index.html">PACERMIND</a><a href="planner.html">手动计划编辑器 ↗</a></nav>
-<header><div class="kicker">TRAINING / 01</div><h1>下周，<br>你想怎么跑？</h1><p>用自己的话写下安排，预览后再决定要不要发到 PacerMind。若 App 里还没有收件箱，请复制 JSON，在「导入训练计划」中粘贴。</p></header>
+<header class="transfer">
+  <div class="kicker">RUNNING / PLAN CONVERTER</div>
+  <h1>跑步计划格式转换</h1>
+  <p>把教练发来的课表，或你自己写好的一周安排，粘贴到这里。PacerMind 会把文字转换成 App 能读取的跑步计划。</p>
+  <p class="scope">这里只转换已有安排，不会通过对话制定新计划，也不会替你增加跑量或强度。</p>
+</header>
 <div class="desk">
 <form id="composer">
-<label for="request">你的训练安排</label>
-<textarea id="request" name="request" maxlength="1800" rows="6" required placeholder="周一休息，周二 6 公里轻松跑……"></textarea>
-<button type="button" id="example" class="text-button">用一个例子试试</button>
+<label for="request">粘贴或输入一周跑步安排</label>
+<p class="fineprint" id="format-help">写清星期、训练内容和距离或时长。间歇跑请写明组数和组间休息。每天支持一项主训练，没写的日期按休息处理。</p>
+<textarea aria-describedby="format-help correction" id="request" name="request" maxlength="1800" rows="6" required placeholder="周二轻松跑 6 公里，周四慢跑 40 分钟，周日长跑 12 公里，其余时间休息。"></textarea>
+<p id="correction" role="alert" hidden></p>
+<button type="button" id="example" class="text-button">填入示例</button>
 <label for="start">这一周的周一</label>
 <input id="start" type="date" required>
 <p class="fineprint">仅把这次填写的训练安排发给模型服务。请不要填写姓名、健康信息或路线。</p>
 <label class="consent"><input id="consent" type="checkbox" required> <span id="processor-label">我同意用 AI 整理这次填写的安排。</span></label>
-<button type="submit" id="generate">生成预览</button>
+<button type="submit" id="generate">转换并预览</button>
 <div id="signin" hidden><p>先用 Apple 登录。你刚写的内容会保留在这里。</p><p class="fineprint">首次授权时，若 Apple 提供姓名，PacerMind 会加密保存其中的名。用同一账号登录 App 时，仅在昵称为空时填入，你可以随时修改。</p></div>
 <div id="agreement" hidden>
-<p class="fineprint">Apple 账号标识用于关联同一人的网页和 App 收件箱。我们会记录同意的版本与时间。无需账号也可使用手动计划编辑器。</p>
+<p class="fineprint">Apple 账号标识用于关联同一人的网页与 App 中的跑步计划。我们会记录同意的版本与时间。无需账号也可使用手动计划编辑器。</p>
 <label class="consent"><input type="checkbox" id="agree" autocomplete="off"><span>我已阅读并同意<a href="terms.html?lang=zh-Hans" target="_blank" rel="noopener">《用户服务协议》</a>和<a href="privacy.html?lang=zh-Hans" target="_blank" rel="noopener">《隐私政策》</a></span></label>
 </div>
 <div id="auth-actions" hidden><button type="button" id="accept" hidden>同意并继续</button><button type="button" id="apple" class="apple">通过 Apple 登录</button><button type="button" id="not-now" class="text-button">暂不登录</button></div>
@@ -32,13 +39,22 @@
 </form>
 <section aria-labelledby="preview-heading" class="preview">
 <div class="kicker">WEEK PREVIEW</div><h2 id="preview-heading">计划预览</h2>
-<p id="empty">生成前，这里不会写入任何训练计划。</p>
+<div id="empty">
+  <p>转换后，逐日核对训练内容，再发送到 App 或复制 JSON。</p>
+  <div class="example-pair">
+    <span>原文示例</span>
+    <p>周四跑 4 组 1 公里间歇，每组之间休息 2 分钟。</p>
+    <span>转换示例</span>
+    <p><strong>周四 · 间歇跑</strong><br>4 × 1 公里，组间休息 2 分钟</p>
+  </div>
+</div>
 <ol id="days"></ol>
-<p id="notice" class="fineprint" hidden>未填写的日子按休息处理。发送会替换收件箱里上一份待导入草稿，不会改动手机上的正式计划。</p>
+<p id="notice" class="fineprint" hidden>未填写的日子按休息处理。发送会替换上一份待导入草稿，不会改动手机上的正式计划。</p>
 <div class="actions">
 <button type="button" id="send" hidden>发送到 PacerMind</button>
 <button type="button" id="copy" class="text-button" hidden>复制 JSON</button>
 </div>
+<p class="fineprint">在 App 中打开「导入训练计划」→「接收跑步计划」，使用同一 Apple 账号登录。旧版 App 可复制 JSON 后手动导入。</p>
 </section>
 </div>
 <footer><a href="https://beian.miit.gov.cn/" rel="noopener noreferrer">沪ICP备2025147756号-3</a><a href="terms.html?lang=zh-Hans">用户服务协议</a><a href="privacy.html?lang=zh-Hans">隐私政策</a><button type="button" id="signout" class="text-button" hidden>退出登录</button></footer>

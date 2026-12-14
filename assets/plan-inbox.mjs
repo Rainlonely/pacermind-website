@@ -26,7 +26,7 @@ function closeTerms(){
   $("signin").hidden=$("agreement").hidden=$("auth-actions").hidden=true;
 }
 $("agree").onchange=controls;
-const errText={agreement_required:"请先阅读并确认最新版协议。",sign_in_required:"请先登录，再试一次。",account_limit:"今天的生成次数已用完，明天再来。",daily_capacity:"今天的计划生成额度已用完。手动计划编辑器仍可用。",model_unavailable:"生成服务暂时不可用，请稍后再试。",not_available:"服务暂时不可用。",not_configured:"计划服务尚未开放。",disabled:"计划服务尚未开放。",plan_needs_clarification:"这次的安排没能准确转换。请明确每天的距离或时长；间歇也请写明组间休息。",invalid_request:"请选一个周一，并检查填写的内容。",apple_login_failed:"未能完成 Apple 登录，请再试一次。",challenge_expired:"这次登录已过期，请重新开始。",auth_limit:"登录尝试过于频繁，请稍后再试。"};
+const errText={agreement_required:"请先阅读并确认最新版协议。",sign_in_required:"请先登录，再试一次。",account_limit:"今天的转换次数已用完，明天再来。",daily_capacity:"今天的计划转换额度已用完。手动计划编辑器仍可用。",model_unavailable:"生成服务暂时不可用，请稍后再试。",not_available:"服务暂时不可用。",not_configured:"计划服务尚未开放。",disabled:"计划服务尚未开放。",plan_needs_clarification:"这次的安排没能准确转换。请明确每天的距离或时长；间歇也请写明组间休息。",invalid_request:"请选一个周一，并检查填写的内容。",apple_login_failed:"未能完成 Apple 登录，请再试一次。",challenge_expired:"这次登录已过期，请重新开始。",auth_limit:"登录尝试过于频繁，请稍后再试。"};
 async function request(path,method="GET",body){
   const res=await fetch(api+path,{method,credentials:"same-origin",...(body===undefined?{}:{headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})});
   const out=await res.json().catch(()=>({error:"not_available"}));
@@ -44,6 +44,8 @@ function setSession(active){signedIn=active;if(!active){pending=false;closeTerms
 function status(label){$("status").textContent=label;}
 function waiting(flag){busy=flag;for(const id of ["generate","apple","send","signout","request","start","example","consent"]) $(id).disabled=flag;controls();}
 function paint(gen){
+  $("correction").hidden=true;
+  $("request").removeAttribute("aria-invalid");
   generated=gen;$("days").replaceChildren(); $("empty").hidden=Boolean(gen); $("notice").hidden=!gen;
   $("send").hidden=!gen;$("copy").hidden=!gen;
   if(!gen)return;
@@ -65,14 +67,23 @@ async function generate(){
   if(!signedIn){showLogin();return;}
   resume=generate;
   if(pending){showTerms(true,true);return;}
-  waiting(true);paint(null);status("正在整理训练安排…");
+  waiting(true);paint(null);status("正在转换跑步安排…");
   try{
     const out=await request("/plans/generate","POST",{text:$("request").value,startDate:$("start").value,shareConsent:$("consent").checked});
-    if(out.question){status(out.question);return;}
+    if(out.question){
+      $("correction").textContent="请在上方原文中补充或修改后，重新转换。"+out.question;
+      $("correction").hidden=false;
+      $("request").setAttribute("aria-invalid","true");
+      status("");
+      return;
+    }
     if(!out.plan||!Array.isArray(out.workouts))throw Error(errText.not_available);
     paint(out);status("请确认预览符合你的原意，再发送。");
   }catch(e){status(e.message);if(!signedIn)showLogin();}
-  finally{waiting(false);}
+  finally{
+    waiting(false);
+    if(!$("correction").hidden)$("request").focus();
+  }
 }
 $("start").value=nextMonday();
 $("example").onclick=()=>{$("request").value=sample;paint(null);$("request").focus();};
@@ -129,7 +140,7 @@ $("send").onclick=async()=>{
   waiting(true);
   try{
     await request("/plans/inbox","POST",{workouts:generated.workouts,startDate:generated.plan.start_date});
-    status("草稿已发送。用同一个 Apple 账号打开 PacerMind → 导入训练计划 → 云端收件箱。");
+    status("草稿已发送。用同一个 Apple 账号打开 PacerMind → 导入训练计划 → 接收跑步计划。");
     $("send").textContent="再次发送草稿";
   }catch(e){status(e.message);if(!signedIn)showLogin();}
   finally{waiting(false);}
@@ -152,12 +163,12 @@ request("/config").then(config=>{
     $("consent").required=false;
     $("consent").closest("label").hidden=true;
     $("generate").textContent="测试 Apple 登录";
-    status("预发环境仅验证登录，不会发送训练安排或生成计划。");
+    status("预发环境仅验证登录，不会发送训练安排或转换计划。");
     return;
   }
   if(typeof config.processor==="string" && config.processor.trim()){
     publicConfig=config;
-    $("processor-label").textContent="我同意将这次填写的安排发送给 "+config.processor+" 进行 AI 整理。";
+    $("processor-label").textContent="我同意将这次填写的安排发送给 "+config.processor+" 进行格式转换。";
   }
 }).catch(()=>{});
 request("/session").then(session=>{

@@ -28,7 +28,7 @@ const server=createServer(async (req,res)=>{
     else if(p==="/auth/challenge")reply={legalVersion:"test",nonce:"fixture"};
     else if(p==="/agreement"){accepted=JSON.parse(body).acceptVersion==="test";reply={accepted};}
     else if(p==="/auth/apple"){loginBody=JSON.parse(body);signed=true;accepted=true;reply={signedIn:true};}
-    else if(p==="/plans/generate"){typed=JSON.parse(body).text;reply={plan:fixturePlan,workouts:[{day:2,kind:"easy",value:6000,metric:"distance",reps:1}]};}
+    else if(p==="/plans/generate"){typed=JSON.parse(body).text;reply=typed==="周四跑间歇"?{question:"请写明组数。"}:{plan:fixturePlan,workouts:[{day:2,kind:"easy",value:6000,metric:"distance",reps:1}]};}
     else if(p==="/plans/inbox"){stored++;reply={id:"fake"};}
     else res.statusCode=404;
     res.setHeader("Content-Type","application/json");res.end(JSON.stringify(reply));return;
@@ -84,6 +84,15 @@ try{
   await js("document.querySelector('#send').click()");
   await until(()=>js("document.querySelector('#status').textContent.includes('草稿已发送')"));
   assert.equal(stored,1);
+  await js("document.querySelector('#request').value='周四跑间歇';document.querySelector('#generate').click()");
+  await until(()=>js("!document.querySelector('#correction').hidden"));
+  assert.equal(await js("document.querySelector('#request').value"),"周四跑间歇");
+  assert.equal(await js("document.querySelector('#send').hidden"),true);
+  assert.equal(await js("document.querySelector('#copy').hidden"),true);
+  assert.equal(await js("document.activeElement.id"),"request");
+  assert.match(await js("document.querySelector('#correction').textContent"),/原文/);
+  await js("document.querySelector('#example').click()");
+  assert.equal(await js("document.querySelector('#correction').hidden"),true);
   accepted=false;
   await call("Page.reload");
   await until(()=>js("!!document.querySelector('#accept') && !document.querySelector('#accept').hidden"));

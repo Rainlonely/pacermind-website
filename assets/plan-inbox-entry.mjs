@@ -4,7 +4,7 @@ if (entry) {
   const render = () => {
     const lang = document.documentElement.lang.toLowerCase();
     const chinese = /^zh(?:-|$)/.test(lang);
-    entry.textContent = /hant|tw|hk/.test(lang) ? "一句話排跑步計畫 ↗" : "一句话排跑步计划 ↗";
+    entry.textContent = /hant|tw|hk/.test(lang) ? "轉換現有跑步計畫 ↗" : "转换已有跑步计划 ↗";
     entry.hidden = !(enabled && chinese);
     entry.style.display = entry.hidden ? "none" : "";
   };

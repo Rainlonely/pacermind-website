@@ -42,7 +42,7 @@ jobs:
       - name: Validate website, plans and deployment safety
         run: |
           for source in scripts/*.js scripts/*.mjs scripts/tests/*.cjs; do node --check "$source"; done
-          node --test scripts/tests/plan-core.test.mjs scripts/tests/journey-calendar.test.cjs
+          node --test scripts/plan-inbox-display.test.mjs scripts/tests/plan-core.test.mjs scripts/tests/journey-calendar.test.cjs
           python scripts/tests/check-locales.py
           python deploy/test_region.py
           python scripts/tests/check-site.py
@@ -70,6 +70,7 @@ jobs:
               raise SystemExit('Preview did not start')
           PY
           node scripts/tests/i18n-browser.cjs
+          node scripts/tests/legal-browser.cjs
           node scripts/tests/browser-tests.cjs
           node scripts/tests/journey-calendar-browser.cjs
           node scripts/tests/form-controls.cjs

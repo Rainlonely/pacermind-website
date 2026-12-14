@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const languages = {'en':'English','zh-Hans':'简体中文','zh-Hant':'繁體中文','ja':'日本語','ko':'한국어','de':'Deutsch','fr':'Français','pt':'Português'};
+  const legalPage = ['terms','privacy'].includes(document.body.dataset.page);
+  if (legalPage) languages.es='Español';
   const regions = {INT:['International','en','us'],CN:['Mainland China','zh-Hans','cn'],TW:['Taiwan','zh-Hant','tw'],HK:['Hong Kong','zh-Hant','hk'],JP:['Japan','ja','jp'],KR:['South Korea','ko','kr'],DE:['Germany','de','de'],FR:['France','fr','fr'],BR:['Brazil','pt','br'],PT:['Portugal','pt','pt'],US:['United States','en','us'],GB:['United Kingdom','en','gb']};
   const normalize = value => String(value || '').trim().replace(/<br\s*\/?>/gi,'<br>').replace(/\s+/g,' ');
   const storage = {get(key){try{return localStorage.getItem(key)}catch{return null}},set(key,value){try{localStorage.setItem(key,value)}catch{}},remove(key){try{localStorage.removeItem(key)}catch{}}};
@@ -27,16 +29,17 @@
   try{preference=JSON.parse(storage.get('pacermind-locale-v1'))}catch{}
   if(!languages[preference?.language] || !regions[preference?.region]) preference=null;
   const legacy=language(storage.get('pacermind-lang'));
-  let lang=preference?.language || legacy || browserLanguage();
+  const requested = legalPage && language(new URLSearchParams(location.search).get('lang') || '');
+  let lang=requested || preference?.language || legacy || browserLanguage();
   let region=preference?.region || browserRegion();
-  let manual=!!preference || !!legacy, generation=0;
+  let manual=!!requested || !!preference || !!legacy, generation=0;
   const catalogs=new Map(), pending=new Map();
   async function load(code) {
     if(catalogs.has(code)) return;
     if(!pending.has(code)) pending.set(code,(async()=>{
       const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),2500);
       try {
-        const r=await fetch(`assets/locales/${code}.json`,{signal:controller.signal});
+        const r=await fetch(`assets/locales/${code}.json${legalPage ? "?v=20261214" : ""}`,{signal:controller.signal});
         if(!r.ok) throw Error('locale');
         const json=await r.json();
         catalogs.set(code,new Map(Object.entries(json).map(([k,v])=>[normalize(k),v])));
@@ -48,6 +51,13 @@
   function persist(){storage.set('pacermind-locale-v1',JSON.stringify({language:lang,region}));storage.set('pacermind-lang',lang==='zh-Hans'?'zh':lang)}
   function refresh(){
     document.documentElement.lang=lang;
+    if(legalPage) {
+      for(const link of document.querySelectorAll('[data-terms-link]')) link.href='terms.html?lang='+lang;
+      for(const link of document.querySelectorAll('[data-privacy-link]')) link.href='privacy.html?lang='+lang;
+      for(const block of document.querySelectorAll('[data-contract]')) block.hidden=block.dataset.contract!==lang;
+      const title=document.querySelector('[data-contract]:not([hidden]) h1');
+      if(title)document.title=title.textContent+' · PacerMind';
+    }
     for(const control of document.querySelectorAll('[data-locale-language],[data-locale-header]')){control.value=lang;control.setAttribute('aria-label',text('Language'))}
     for (const label of document.querySelectorAll('[data-language-name]')) {
       label.textContent = languages[lang];

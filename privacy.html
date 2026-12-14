@@ -151,13 +151,9 @@
           </article>
           <article>
             <h2 data-i18n="privacy.section2.title">2. Local-First App</h2>
-            <p class="muted" data-i18n="privacy.section2.text">
-              PacerMind is designed as a standalone app. Workout records, notes,
-              plans, journals, route data, and generated history are stored
-              locally on your device. We do not maintain user accounts, cloud
-              profiles, or a PacerMind server database that receives or stores
-              your personal running data.
-            </p>
+            <p class="muted" data-i18n="privacy.section2.text">Workouts, routes and notes stay local by default. Apple sign-in does not upload them. We match accounts by Apple’s app-specific identifier. Alibaba Cloud in mainland China stores identifiers, encrypted Apple revocation credentials, accepted terms and privacy versions and timestamps. A given name received on the web is encrypted to fill only a blank nickname. You can edit it. Avatars remain local.</p>
+            <p class="muted" data-i18n="privacy.inbox">An essential sign-in cookie lasts up to 24 hours and app sessions up to 30 days. The device remembers the revision and the server checks the account. Abuse controls briefly use a hashed IP and retain generation counts for about two days. A draft expires after seven days or is removed on replacement or successful import acknowledgement. Signing out or uninstalling does not delete the account. Deletion in the app inbox removes the account, credentials, consent history and draft, preserving local plans. Email us for access, correction, deletion or withdrawal.</p>
+            <a data-terms-link href="terms.html" data-i18n="privacy.terms">Terms of Service</a>
           </article>
           <article>
             <h2 data-i18n="privacy.section3.title">
@@ -193,9 +189,7 @@
             <h2 data-i18n="privacy.section4.title">
               4. AI Features, Sharing &amp; Consent
             </h2>
-            <p class="muted" data-i18n="privacy.section4.text">
-              For training plans, insights and AI share captions, the request may include workout and health metrics, training summaries, notes and text you enter. PacerMind’s servers send the request to OpenRouter. Plans and insights use OpenAI models. Workout insights can fall back to Google Gemini. AI captions use Gemini, with Qwen as a fallback. For Simplified or Traditional Chinese content, PacerMind may use Alibaba Cloud Model Studio (Bailian) with a DeepSeek model if the main route is unavailable.
-            </p>
+            <p class="muted" data-i18n="privacy.section4.text">For plans, insights or captions, requests may include age, sex, height, weight, heart rate, workout summaries, notes and prompts. Sharing sensitive health data may reveal your condition. Declining leaves local features available. With separate consent, the website sends your schedule to DeepSeek via Alibaba Cloud Model Studio. The inbox does not retain the original prompt. The app can read authorized data from Apple Health, Garmin or COROS. App AI requests may go through OpenRouter to overseas providers such as OpenAI or Google, or through Alibaba Cloud Model Studio. Manage AI permission in Settings.</p>
             <p class="muted" data-i18n="privacy.section4.extra">
               We ask for your explicit permission in the app before sending this data. You can decline or withdraw permission in Settings. If a new recipient needs your data, we will ask for your permission before sending it.
             </p>
@@ -251,7 +245,7 @@
               The PacerMind website uses Umami Cloud for privacy-focused
               aggregate traffic measurement. It may process page views,
               referrers, browser and operating-system type, device type,
-              language, and approximate country or region. Our website
+              language, and approximate country or region. Our Umami
               configuration does not use cookies, cross-site advertising
               tracking, or session replay. See
               <a href="https://umami.is/privacy" rel="noopener noreferrer"
@@ -315,9 +309,7 @@
             </p>
           </article>
           <section class="legal-section"><h2 data-i18n="privacy.region.title">Website region and language</h2><p class="muted" data-i18n="privacy.region.text">On your first visit, our website may estimate your country from your IP address on our own server to select your App Store region. We do not request precise location or send your IP to a third-party location service for this purpose. We use the first supported language in your browser preferences, with English as the fallback. You can change the country and language in the footer; your selection is saved in this browser’s local storage. Your plans and original running notes are not translated or sent for translation.</p></section>
-          <p class="muted" data-i18n="privacy.lastUpdated">
-            Last updated: November 6, 2026
-          </p>
+          <p class="muted" data-i18n="privacy.lastUpdated">2026-12-14</p>
         </div>
       </section>
     </main>
@@ -333,8 +325,8 @@
       </div>
     </footer>
 
-    <script src="scripts/translations.js?v=20260918" defer></script>
-    <script src="scripts/i18n.js" defer></script>
-    <script src="scripts/site.js?v=20260918" defer></script>
+    <script src="scripts/translations.js?v=20261214" defer></script>
+    <script src="scripts/i18n.js?v=20261214" defer></script>
+    <script src="scripts/site.js?v=20261214" defer></script>
   </body>
 </html>

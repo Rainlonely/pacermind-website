@@ -13,7 +13,7 @@ week[1]={date:week[1].date,workout:{title:"轻松跑",blocks:[{repeat:1,segments
 week[3]={date:week[3].date,workout:{title:"间歇跑",blocks:[{repeat:3,segments:[work(1),recovery]},{repeat:1,segments:[work(1)]}]}};
 week[6]={date:week[6].date,workout:{title:"长距离",blocks:[{repeat:1,segments:[work(18)]}]}};
 const fixturePlan={schema_version:"2.0",start_date:"2026-12-21",days:week};
-let loginBody;
+let loginBody,accepted=false;
 let stored=0, signed=false, typed="";
 const types={".html":"text/html",".css":"text/css",".mjs":"application/javascript"};
 const root=new URL("../",import.meta.url);
@@ -23,10 +23,11 @@ const server=createServer(async (req,res)=>{
     let body="";for await(const part of req)body+=part;
     let reply={};
     const p=path.slice("/plan-api/v1".length);
-    if(p==="/session") { if(!signed)res.statusCode=401;else reply={signedIn:true}; }
-    else if(p==="/config")reply={appleClientId:"fixture",redirectURI:"https://example.invalid",processor:"测试模型"};
-    else if(p==="/auth/challenge")reply={nonce:"fixture"};
-    else if(p==="/auth/apple"){loginBody=JSON.parse(body);signed=true;reply={signedIn:true};}
+    if(p==="/session") { if(!signed)res.statusCode=401;else reply={signedIn:true,accepted,legalVersion:"test"}; }
+    else if(p==="/config")reply={legalVersion:"test",appleClientId:"fixture",redirectURI:"https://example.invalid",processor:"测试模型"};
+    else if(p==="/auth/challenge")reply={legalVersion:"test",nonce:"fixture"};
+    else if(p==="/agreement"){accepted=JSON.parse(body).acceptVersion==="test";reply={accepted};}
+    else if(p==="/auth/apple"){loginBody=JSON.parse(body);signed=true;accepted=true;reply={signedIn:true};}
     else if(p==="/plans/generate"){typed=JSON.parse(body).text;reply={plan:fixturePlan,workouts:[{day:2,kind:"easy",value:6000,metric:"distance",reps:1}]};}
     else if(p==="/plans/inbox"){stored++;reply={id:"fake"};}
     else res.statusCode=404;
@@ -66,12 +67,15 @@ try{
   await until(()=>js("!!document.querySelector('#composer') && !!document.querySelector('#start').value && document.querySelector('#processor-label').textContent.includes('测试模型')"));
   assert.equal(await js("document.documentElement.scrollWidth <= 390"),true);
   await js("document.querySelector('#example').click();document.querySelector('#consent').checked=true;document.querySelector('#generate').click()");
-  await until(()=>js("!document.querySelector('#signin').hidden && !document.querySelector('#apple').disabled"));
+  await until(()=>js("!document.querySelector('#agreement').hidden"));
+  assert.equal(await js("document.querySelector('#apple').disabled && !document.querySelector('#agree').checked"),true);
+  await js("document.querySelector('#agree').click()");
+  await until(()=>js("!document.querySelector('#apple').disabled"));
   assert.equal(stored,0);
   const initial=await js("document.querySelector('#request').value");
   await js("document.querySelector('#apple').click()");
   await until(()=>js("document.querySelector('#days').textContent.includes('6 公里')"));
-  assert.deepEqual(loginBody,{channel:"web",token:"mock",code:"mock",nonce:"fixture",givenName:"Rain"});
+  assert.deepEqual(loginBody,{acceptVersion:"test",channel:"web",token:"mock",code:"mock",nonce:"fixture",givenName:"Rain"});
   assert.equal(typed,initial);
   assert.equal(await js("document.querySelectorAll('#days li').length"),7);
   assert.match(await js("document.querySelector('#days').textContent"),/4 × 1 公里，组间 2 分钟/);
@@ -79,6 +83,15 @@ try{
   assert.equal(stored,0);
   await js("document.querySelector('#send').click()");
   await until(()=>js("document.querySelector('#status').textContent.includes('草稿已发送')"));
+  assert.equal(stored,1);
+  accepted=false;
+  await call("Page.reload");
+  await until(()=>js("!!document.querySelector('#accept') && !document.querySelector('#accept').hidden"));
+  assert.equal(await js("document.querySelector('#accept').disabled"),true);
+  await js("document.querySelector('#agree').click();document.querySelector('#accept').click()");
+  await until(()=>js("document.querySelector('#agreement').hidden"));
+  assert.equal(accepted,true);
+  assert.equal(await js("document.querySelector('#consent').checked"),false);
   assert.equal(stored,1);
   console.log("PASS mobile 390px: sample survives login; preview displays correct units, no save until Send");
   if(process.env.PM_SCREENSHOT){

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="assets/styles/plan-inbox.css">
 <script defer src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/zh_CN/appleid.auth.js"></script>
-<script defer type="module" src="assets/plan-inbox.mjs"></script>
+<script defer type="module" src="assets/plan-inbox.mjs?v=20261214"></script>
 </head>
 <body>
 <main>
@@ -22,7 +22,12 @@
 <p class="fineprint">仅把这次填写的训练安排发给模型服务。请不要填写姓名、健康信息或路线。</p>
 <label class="consent"><input id="consent" type="checkbox" required> <span id="processor-label">我同意用 AI 整理这次填写的安排。</span></label>
 <button type="submit" id="generate">生成预览</button>
-<div id="signin" hidden><p>先用 Apple 登录。你刚写的内容会保留在这里。</p><p class="fineprint">首次授权时，若 Apple 提供姓名，PacerMind 会加密保存其中的名。用同一账号登录 App 时，仅在昵称为空时填入，你可以随时修改。</p><button type="button" id="apple" class="apple">通过 Apple 登录</button><button type="button" id="not-now" class="text-button">暂不登录</button></div>
+<div id="signin" hidden><p>先用 Apple 登录。你刚写的内容会保留在这里。</p><p class="fineprint">首次授权时，若 Apple 提供姓名，PacerMind 会加密保存其中的名。用同一账号登录 App 时，仅在昵称为空时填入，你可以随时修改。</p></div>
+<div id="agreement" hidden>
+<p class="fineprint">Apple 账号标识用于关联同一人的网页和 App 收件箱。我们会记录同意的版本与时间。无需账号也可使用手动计划编辑器。</p>
+<label class="consent"><input type="checkbox" id="agree" autocomplete="off"><span>我已阅读并同意<a href="terms.html?lang=zh-Hans" target="_blank" rel="noopener">《用户服务协议》</a>和<a href="privacy.html?lang=zh-Hans" target="_blank" rel="noopener">《隐私政策》</a></span></label>
+</div>
+<div id="auth-actions" hidden><button type="button" id="accept" hidden>同意并继续</button><button type="button" id="apple" class="apple">通过 Apple 登录</button><button type="button" id="not-now" class="text-button">暂不登录</button></div>
 <p id="status" role="status" aria-live="polite"></p>
 </form>
 <section aria-labelledby="preview-heading" class="preview">
@@ -36,7 +41,7 @@
 </div>
 </section>
 </div>
-<footer><a href="https://beian.miit.gov.cn/" rel="noopener noreferrer">沪ICP备2025147756号-3</a><a href="privacy.html">隐私政策</a><button type="button" id="signout" class="text-button" hidden>退出登录</button></footer>
+<footer><a href="https://beian.miit.gov.cn/" rel="noopener noreferrer">沪ICP备2025147756号-3</a><a href="terms.html?lang=zh-Hans">用户服务协议</a><a href="privacy.html?lang=zh-Hans">隐私政策</a><button type="button" id="signout" class="text-button" hidden>退出登录</button></footer>
 </main>
 </body>
 </html>

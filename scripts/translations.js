@@ -39,7 +39,9 @@ window.PM_TRANSLATIONS = {
         'PacerMind is developed and operated by Rainlonely Studio (“we”, “us”, “our”). For any privacy questions, contact <a href="mailto:rainlonely@me.com">rainlonely@me.com</a>.',
       "privacy.section2.title": "2. Local-First App",
       "privacy.section2.text":
-        "PacerMind is designed as a standalone app. Workout records, notes, plans, journals, route data, and generated history are stored locally on your device. We do not maintain user accounts, cloud profiles, or a PacerMind server database that receives or stores your personal running data.",
+        "Workouts, routes and notes stay local by default. Apple sign-in does not upload them. We match accounts by Apple’s app-specific identifier. Alibaba Cloud in mainland China stores identifiers, encrypted Apple revocation credentials, accepted terms and privacy versions and timestamps. A given name received on the web is encrypted to fill only a blank nickname. You can edit it. Avatars remain local.",
+      "privacy.inbox": "An essential sign-in cookie lasts up to 24 hours and app sessions up to 30 days. The device remembers the revision and the server checks the account. Abuse controls briefly use a hashed IP and retain generation counts for about two days. A draft expires after seven days or is removed on replacement or successful import acknowledgement. Signing out or uninstalling does not delete the account. Deletion in the app inbox removes the account, credentials, consent history and draft, preserving local plans. Email us for access, correction, deletion or withdrawal.",
+      "privacy.terms": "Terms of Service",
       "privacy.section3.title": "3. Data the App Accesses on Your Device",
       "privacy.section3.item1":
         "Workout and health metrics you authorize from Apple Health, such as distance, duration, pace, cadence, heart rate, route, and related training data.",
@@ -53,7 +55,7 @@ window.PM_TRANSLATIONS = {
         "This access is performed by the PacerMind app installed on your device. Rainlonely Studio does not remotely access this data. The app uses it to provide local features, unless you choose to use an AI feature or connect a third-party service as described below.",
       "privacy.section4.title": "4. AI Features, Sharing, and Consent",
       "privacy.section4.text":
-        "For training plans, insights and AI share captions, the request may include workout and health metrics, training summaries, notes and text you enter. PacerMind’s servers send the request to OpenRouter. Plans and insights use OpenAI models. Workout insights can fall back to Google Gemini. AI captions use Gemini, with Qwen as a fallback. For Simplified or Traditional Chinese content, PacerMind may use Alibaba Cloud Model Studio (Bailian) with a DeepSeek model if the main route is unavailable.",
+        "For plans, insights or captions, requests may include age, sex, height, weight, heart rate, workout summaries, notes and prompts. Sharing sensitive health data may reveal your condition. Declining leaves local features available. With separate consent, the website sends your schedule to DeepSeek via Alibaba Cloud Model Studio. The inbox does not retain the original prompt. The app can read authorized data from Apple Health, Garmin or COROS. App AI requests may go through OpenRouter to overseas providers such as OpenAI or Google, or through Alibaba Cloud Model Studio. Manage AI permission in Settings.",
       "privacy.section4.extra":
         "We ask for your explicit permission in the app before sending this data. You can decline or withdraw permission in Settings. If a new recipient needs your data, we will ask for your permission before sending it.",
       "privacy.section5.title": "5. Optional Anonymous Product Analytics",
@@ -66,7 +68,7 @@ window.PM_TRANSLATIONS = {
         "If you connect Strava, Strava authentication is handled by Strava. Workout data may pass through our relay interface only so it can be delivered from Strava to your device. We do not store Strava access data, workout data, route data, or imported training history on our servers after relay delivery.",
       "privacy.section7.title": "7. Website Analytics",
       "privacy.section7.text":
-        'The PacerMind website uses Umami Cloud for privacy-focused aggregate traffic measurement. It may process page views, referrers, browser and operating-system type, device type, language, and approximate country or region. Our website configuration does not use cookies, cross-site advertising tracking, or session replay. See <a href="https://umami.is/privacy" rel="noopener noreferrer">Umami’s privacy information</a>. Website analytics is separate from the optional in-app PostHog analytics.',
+        'The PacerMind website uses Umami Cloud for privacy-focused aggregate traffic measurement. It may process page views, referrers, browser and operating-system type, device type, language, and approximate country or region. Our Umami configuration does not use cookies, cross-site advertising tracking, or session replay. See <a href="https://umami.is/privacy" rel="noopener noreferrer">Umami’s privacy information</a>. Website analytics is separate from the optional in-app PostHog analytics.',
       "privacy.section8.title": "8. Data Storage & Retention",
       "privacy.section8.text":
         "Your personal PacerMind content is primarily stored locally in the app container on your device. For AI features, selected data may pass through Rainlonely Studio infrastructure only to relay and process your request to the relevant provider; we do not use that path as long-term storage for your workout history or profile. Optional anonymous app analytics is processed by PostHog, and aggregate website analytics is processed by Umami, as described above. Deleting the app deletes local app data managed by iOS, but does not by itself delete anonymous analytics already received by those services.",
@@ -85,7 +87,7 @@ window.PM_TRANSLATIONS = {
       "privacy.section11.title": "11. Policy Updates",
       "privacy.section11.text":
         "We may update this policy as PacerMind changes. Material changes will be reflected on this page, together with the latest revision date below.",
-      "privacy.lastUpdated": "Last updated: November 6, 2026",
+      "privacy.lastUpdated": "2026-12-14",
     },
     zh: {
       "privacy.eyebrow": "隐私政策",
@@ -97,7 +99,9 @@ window.PM_TRANSLATIONS = {
         'PacerMind 由 Rainlonely Studio（“我们”）开发与运营。如有隐私问题，请联系 <a href="mailto:rainlonely@me.com">rainlonely@me.com</a>。',
       "privacy.section2.title": "2. 本地优先的应用",
       "privacy.section2.text":
-        "PacerMind 按单机应用的方式设计。训练记录、笔记、计划、周记、路线数据和生成的历史内容均保存在你的设备本地。我们不维护用户账号、云端个人资料，也没有用于接收或存储你个人跑步数据的 PacerMind 服务器数据库。",
+        "训练记录、路线和笔记默认留在设备上。Apple 登录不会自动上传这些内容。收件箱使用 Apple 提供的应用专属标识匹配账号。在中国大陆的阿里云服务器上，我们保存账号标识、加密的 Apple 撤销凭据、所同意的协议与隐私政策版本及时间。网页收到的名加密保存，仅用于补全空昵称。昵称可修改，头像保留在本机。",
+      "privacy.inbox": "登录使用最长 24 小时的必要网页 Cookie 或最长 30 天的 App 会话。本机记住协议版本，服务器核对账号。为防滥用，登录限流短时使用 IP 摘要，生成计数保留约两天。云端草稿最多保留 7 天，替换或导入回执成功后移除。退出或卸载不等于注销。在 App 收件箱注销会删除账号、凭据、协议记录和草稿，保留本地计划。查阅、更正、删除或撤回同意可联系上方邮箱。",
+      "privacy.terms": "用户服务协议",
       "privacy.section3.title": "3. App 在你的设备上访问的数据",
       "privacy.section3.item1":
         "你授权从 Apple Health 读取的训练与健康指标，例如距离、时长、配速、步频、心率、路线以及相关训练数据。",
@@ -111,7 +115,7 @@ window.PM_TRANSLATIONS = {
         "这些访问由安装在你设备上的 PacerMind App 完成。Rainlonely Studio 不会远程访问这些数据。App 使用这些信息来提供本地功能；除非你选择使用 AI 功能或连接下文所述的第三方服务。",
       "privacy.section4.title": "4. AI 功能、数据共享与授权",
       "privacy.section4.text":
-        "生成训练计划、洞察或 AI 分享文案时，请求可能包含运动与健康指标、训练摘要、笔记和你输入的文字。 PacerMind 服务器会将请求发送给 OpenRouter。计划和洞察使用 OpenAI 模型，单次运动洞察可改用 Google Gemini。AI 分享文案使用 Gemini，备用模型为通义千问（Qwen）。简体或繁体中文内容在主线路不可用时，可经阿里云百炼调用 DeepSeek 模型。",
+        "为生成计划、洞察或文案，请求可能包含年龄、生理性别、身高、体重、心率、运动摘要、笔记和输入内容。健康信息敏感，分享可能泄露个人状况。拒绝不影响本地功能。 网页单独征得同意后将填写的安排交给阿里云百炼的 DeepSeek 整理，收件箱不保存输入原文。App 可从 Apple 健康、Garmin 或 COROS 读取已授权的可用数据。App AI 请求可通过 OpenRouter 发送至境外模型服务商（如 OpenAI 或 Google），或由阿里云百炼处理。请在设置中管理 AI 授权。",
       "privacy.section4.extra":
         "发送这些数据前，App 会先请你明确同意。 你可以拒绝，也可以随时在设置中撤销授权。如需向新的接收方发送数据，我们会先征得你的同意。",
       "privacy.section5.title": "5. 可选的匿名产品统计",
@@ -124,7 +128,7 @@ window.PM_TRANSLATIONS = {
         "如果你连接 Strava，认证流程由 Strava 处理。训练数据可能仅通过我们的中转接口从 Strava 传递到你的设备。中转完成后，我们不会在服务器上存储 Strava 访问数据、训练数据、路线数据或导入的训练历史。",
       "privacy.section7.title": "7. 网站访问统计",
       "privacy.section7.text":
-        'PacerMind 网站使用 Umami Cloud 进行注重隐私的汇总访问统计。它可能处理页面访问、来源页面、浏览器与操作系统类型、设备类型、语言以及大致国家或地区。我们当前的网站配置不使用 Cookie、跨网站广告追踪或会话回放。请参阅 <a href="https://umami.is/privacy" rel="noopener noreferrer">Umami 隐私说明</a>。网站统计与 App 内可选的 PostHog 统计相互独立。',
+        'PacerMind 网站使用 Umami Cloud 进行注重隐私的汇总访问统计。它可能处理页面访问、来源页面、浏览器与操作系统类型、设备类型、语言以及大致国家或地区。Umami 统计不使用 Cookie、跨网站广告追踪或会话回放。请参阅 <a href="https://umami.is/privacy" rel="noopener noreferrer">Umami 隐私说明</a>。网站统计与 App 内可选的 PostHog 统计相互独立。',
       "privacy.section8.title": "8. 数据存储与保留",
       "privacy.section8.text":
         "你的 PacerMind 个人内容主要保存在设备本地的应用容器中。对于 AI 功能，选定数据可能仅为中转和处理你的请求而经过 Rainlonely Studio 的服务基础设施和相应模型服务商；我们不会把该路径用于长期存储你的训练历史或个人资料。可选的匿名 App 统计由 PostHog 处理，网站汇总统计由 Umami 处理，具体如上所述。删除 App 会删除由 iOS 管理的本地应用数据，但不会自动删除这些服务此前已接收的匿名统计数据。",
@@ -143,7 +147,7 @@ window.PM_TRANSLATIONS = {
       "privacy.section11.title": "11. 政策更新",
       "privacy.section11.text":
         "我们可能会随着 PacerMind 的变化更新本政策。重大变更将体现在本页面，并以下方最新修订日期为准。",
-      "privacy.lastUpdated": "最后更新：2026 年 11 月 6 日",
+      "privacy.lastUpdated": "2026-12-14",
     },
   },
   support: {

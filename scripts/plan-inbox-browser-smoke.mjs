@@ -6,10 +6,13 @@ import {createServer} from "node:http";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 const dir=await mkdtemp(join(tmpdir(),"pm-inbox-cdp-"));
-const fixturePlan={schema_version:"2.0",start_date:"2026-12-21",days:[
-  {date:"2026-12-21",rest:true},
-  {date:"2026-12-22",workout:{title:"轻松跑",blocks:[{repeat:1,segments:[{metric:"distance",value:6}]}]}}
-]};
+const week=[0,1,2,3,4,5,6].map((i)=>({date:"2026-12-"+(21+i),rest:true}));
+const work=(value)=>({kind:"work",metric:"distance",value});
+const recovery={kind:"rest",metric:"time",value:2};
+week[1]={date:week[1].date,workout:{title:"轻松跑",blocks:[{repeat:1,segments:[work(6)]}]}};
+week[3]={date:week[3].date,workout:{title:"间歇跑",blocks:[{repeat:3,segments:[work(1),recovery]},{repeat:1,segments:[work(1)]}]}};
+week[6]={date:week[6].date,workout:{title:"长距离",blocks:[{repeat:1,segments:[work(18)]}]}};
+const fixturePlan={schema_version:"2.0",start_date:"2026-12-21",days:week};
 let stored=0, signed=false, typed="";
 const types={".html":"text/html",".css":"text/css",".mjs":"application/javascript"};
 const root=new URL("../",import.meta.url);
@@ -68,6 +71,9 @@ try{
   await js("document.querySelector('#apple').click()");
   await until(()=>js("document.querySelector('#days').textContent.includes('6 公里')"));
   assert.equal(typed,initial);
+  assert.equal(await js("document.querySelectorAll('#days li').length"),7);
+  assert.match(await js("document.querySelector('#days').textContent"),/4 × 1 公里，组间 2 分钟/);
+  assert.match(await js("document.querySelector('#days').textContent"),/18 公里/);
   assert.equal(stored,0);
   await js("document.querySelector('#send').click()");
   await until(()=>js("document.querySelector('#status').textContent.includes('草稿已发送')"));

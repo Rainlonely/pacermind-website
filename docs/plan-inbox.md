@@ -1,6 +1,6 @@
 # One-line training planner
 
-This feature is intentionally not linked from the public homepage until the staging API and matching iOS build pass. Open /plan-inbox.html directly in staging.
+The public homepage link is hidden by default. It can be enabled for Chinese-language visitors only via PUBLIC_ENTRY_ENABLED after the staging API and matching iOS build pass. Open /plan-inbox.html directly in staging.
 
 - The page itself and the manual editor don't require an account. First paid generation prompts for Apple authorization; typed text stays in the browser tab while the login popup is active.
 - Mount the isolated API at the same HTTPS origin with /plan-api/ rewritten to its backend path. Forward Origin, Authorization and Set-Cookie, and bypass web/CDN caching for this prefix. Configure the exact Apple return URL for the staging website. Preserve the production site and existing Plan Editor.

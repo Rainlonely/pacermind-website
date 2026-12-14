@@ -58,6 +58,8 @@ def public_path(name):
             or any(part.startswith('.') for part in path.parts)
             or any(ord(c) < 32 for c in name) or '\\' in name):
         return False
+    if name in {'plan-inbox.html', 'assets/plan-inbox.mjs', 'assets/plan-inbox-display.mjs', 'assets/plan-inbox-entry.mjs'}:
+        return True
     if len(path.parts) == 1:
         return name in PAGES | {'deployment.json', 'robots.txt', 'sitemap.xml', 'favicon.ico'} or bool(
             re.fullmatch(r'baidu_verify_[A-Za-z0-9_-]+\.html', name))
@@ -172,7 +174,7 @@ def unpack(archive, destination, current):
     marker = json.loads((destination / 'deployment.json').read_text())
     if marker != {key: manifest[key] for key in ('revision', 'branch', 'run_number')}:
         raise ValueError('Public deployment marker does not match manifest')
-    for name in PAGES:
+    for name in PAGES | ({'plan-inbox.html'} if (destination / 'plan-inbox.html').exists() else set()):
         if '沪ICP备2025147756号-3' not in (destination / name).read_text():
             raise ValueError('Website filing number is missing')
     # One timestamp per immutable revision makes HTTP validators change on deploy.

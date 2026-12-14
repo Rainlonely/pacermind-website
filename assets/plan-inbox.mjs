@@ -28,6 +28,11 @@ function paint(gen){
 }
 async function generate(){
   if(busy || !$("composer").reportValidity())return;
+  if(publicConfig?.loginOnly){
+    if(!signedIn)showLogin();
+    else status("Apple 登录成功。预发环境暂未启用 AI，填写的安排仍留在本页。");
+    return;
+  }
   if(!publicConfig?.processor){status(errText.not_configured);return;}
   if(!signedIn){showLogin();return;}
   waiting(true);paint(null);status("正在整理训练安排…");
@@ -96,6 +101,14 @@ $("signout").onclick=async()=>{
   finally{waiting(false);}
 };
 request("/config").then(config=>{
+  if(config.loginOnly){
+    publicConfig=config;
+    $("consent").required=false;
+    $("consent").closest("label").hidden=true;
+    $("generate").textContent="测试 Apple 登录";
+    status("预发环境仅验证登录，不会发送训练安排或生成计划。");
+    return;
+  }
   if(typeof config.processor==="string" && config.processor.trim()){
     publicConfig=config;
     $("processor-label").textContent="我同意将这次填写的安排发送给 "+config.processor+" 进行 AI 整理。";

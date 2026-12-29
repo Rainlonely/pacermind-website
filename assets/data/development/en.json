@@ -1,4 +1,20 @@
 {
+  "3.9.7": {
+    "title": "Two phones, one price",
+    "body": "Same US storefront, same coaching service. One phone showed a price. The other couldn’t check my access. I suspected the store at first, but the second phone hadn’t even got as far as asking for a price.\n\nToday I changed the address the app uses to reach our international service. I installed 3.9.7 on the test phone, switched off the proxy and finally saw US$8.99 on the button. I refreshed my access once more, just to be sure. This build is still in testing."
+  },
+  "3.9.6": {
+    "title": "Which Saturdays should I keep free?",
+    "body": "Give me twelve weeks to prepare for a marathon and on day one I’ll want to know which Saturdays need a whole morning. How many reps on Tuesday of week eight? Let me run week seven first.\n\nEnter a marathon goal in Plan and you can preview the training phases and key long runs for free. With coaching for a single race, you can tell the coach how a key session felt. Talk through next week, then confirm it before it goes on your calendar."
+  },
+  "3.9.5": {
+    "title": "One kilometre to go",
+    "body": "Nine kilometres into a ten-kilometre treadmill run, I’m still looking at the same wall. At that point a little encouragement on screen might do me more good than another number.\n\nRecord an indoor run on Apple Watch and a new pace bar appears on your iPhone after each kilometre. A full-screen cheer pops up halfway through and again with 10% to go. I kept a little fireworks display for the finish, too."
+  },
+  "3.9.4": {
+    "title": "The first time across that bridge",
+    "body": "I know where I’ll hit a red light and where to turn into the park. Ask me when I first ran across that bridge, though, and I couldn’t tell you.\n\nI changed the workout details to highlight only the landmarks I encountered for the first time on that run. Now I can look back and find the day that bridge began to feel like part of my usual route."
+  },
   "3.9.3": {
     "title": "Those six kilometres on Tuesday",
     "body": "“Monday off. Tuesday, 6 km easy. Thursday, 4 × 1 km with two minutes between reps. Sunday, 18 km long run.”\n\nThat’s already a week’s plan. Today I added a place on the website to paste it. AI puts it into a format PacerMind can read. Take a look before sending it to your phone. I’d check where those two minutes landed on Thursday.\n\nAfter a few test runs today, the button I most wanted to tap was Cancel. There was already a plan on the phone. I wanted a look at the new one before deciding. Now I can back out and keep both the current plan and the draft. Receiving plans on the phone went into internal testing today with 3.9.3."

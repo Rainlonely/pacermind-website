@@ -1,4 +1,20 @@
 {
+  "3.9.7": {
+    "title": "Dois celulares, um preço",
+    "body": "A mesma loja dos EUA, o mesmo serviço de treinamento. Um celular mostrava o preço e o outro não conseguia verificar meu acesso. De início, desconfiei da loja. Só depois percebi que o segundo celular nem chegava a consultar o preço.\n\nHoje mudei o endereço do serviço internacional. Instalei a versão 3.9.7 no celular de teste, desliguei o proxy e finalmente vi US$8.99 no botão. Atualizei o acesso mais uma vez, só para garantir. Essa versão ainda está em testes."
+  },
+  "3.9.6": {
+    "title": "Quais sábados preciso reservar?",
+    "body": "Se tenho doze semanas para preparar uma maratona, já no primeiro dia quero saber quais manhãs de sábado preciso deixar livres. Quantas repetições vou fazer na terça da oitava semana? Primeiro, deixa eu correr a sétima.\n\nAo informar a meta para a maratona no plano, dá para ver de graça as fases da preparação e os principais longões. Com o serviço de treinador para uma prova, você pode contar como se sentiu depois de um treino importante. Aí vocês conversam sobre a próxima semana e ela só entra no calendário quando você confirma."
+  },
+  "3.9.5": {
+    "title": "Falta um quilômetro",
+    "body": "No nono quilômetro de um treino de dez na esteira, continuo olhando para a mesma parede. Nessa hora, acho que uma palavra de incentivo na tela ajuda mais do que outro número.\n\nAo registrar uma corrida em ambiente fechado com o Apple Watch, aparece uma nova barra de ritmo no iPhone a cada quilômetro. Na metade do treino e quando faltam 10%, o incentivo ocupa a tela inteira. Também deixei os fogos de artifício para a chegada."
+  },
+  "3.9.4": {
+    "title": "A primeira vez que atravessei aquela ponte",
+    "body": "Sei de cor onde vou pegar o sinal vermelho e onde virar para entrar no parque. Mas quando foi a primeira vez que atravessei aquela ponte correndo?\n\nMudei os detalhes do treino para destacar só os pontos de referência que encontrei pela primeira vez naquela corrida. Agora, revendo os treinos, consigo achar o dia em que a ponte começou a fazer parte do meu caminho de sempre."
+  },
   "3.9.3": {
     "title": "Os seis quilômetros de terça",
     "body": "“Segunda, descanso. Terça, 6 km leves. Quinta, 4 × 1 km com dois minutos de descanso entre as repetições. Domingo, longão de 18 km.”\n\nA semana já está planejada. Hoje criei um espaço no site para colar esse texto. A IA organiza tudo no formato que o PacerMind consegue ler. Antes de enviar ao celular, eu conferiria onde foram parar aqueles dois minutos de quinta.\n\nNos testes de hoje, o botão que mais quis tocar foi “Cancelar”. Já havia um plano no celular e eu queria ver o novo antes de decidir. Agora posso voltar e manter tanto o plano atual quanto o rascunho. O recebimento no celular entrou hoje em teste interno na versão 3.9.3."
